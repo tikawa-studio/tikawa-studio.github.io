@@ -184,8 +184,7 @@ export const games: Game[] = [
     },
     status: { fr: 'En préparation pour Google Play', en: 'Getting ready for Google Play' },
     storeUrls: { play: null, appStore: null },
-    // Not online yet (legal-sync publishes it at the next merge): set to https://tikawa-studio.github.io/legal/takitik/ once live.
-    privacyUrl: null,
+    privacyUrl: 'https://tikawa-studio.fr/legal/takitik/',
     dataSafety: {
       fr: "Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Les publicités (Google AdMob) peuvent utiliser l'adresse IP et des informations sur l'appareil, et l'identifiant publicitaire seulement avec votre accord, à partir de 16 ans. En partie sur le Wi-Fi, votre prénom et votre avatar sont visibles des autres téléphones.",
       en: 'The studio collects no data: no account, everything stays on your phone. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16. In a Wi-Fi game, your first name and avatar are visible to the other phones.',
@@ -320,7 +319,7 @@ export const games: Game[] = [
     },
     status: { fr: 'En test sur Google Play', en: 'In testing on Google Play' },
     storeUrls: { play: null, appStore: null },
-    privacyUrl: 'https://tikawa-studio.github.io/legal/wild-wings/',
+    privacyUrl: 'https://tikawa-studio.fr/legal/wild-wings/',
     dataSafety: {
       fr: 'Le studio ne collecte aucune donnée et le jeu n’a pas de compte. Les publicités (Google AdMob) s’adaptent à la tranche d’âge indiquée au premier lancement. Les rappels facultatifs sont gérés par le téléphone.',
       en: 'The studio collects no data and the game has no account. Ads (Google AdMob) adapt to the age range given at first launch. Optional reminders are handled by the phone.',
