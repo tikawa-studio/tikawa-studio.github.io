@@ -46,7 +46,7 @@ function text(f, str, size, x, y, spacing = 0) {
   return { d: parts.join(''), width: cursor - x - spacing * size };
 }
 
-const C = { ink: '#22140E', cream: '#FFF4E4', tomato: '#FF5B35', sun: '#FFC531', night: '#0E0A09', biscuit: '#FFE7C4' };
+const C = { ink: '#22140E', cream: '#FFF4E4', night: '#0E0A09' };
 const mascot = read('src/assets/brand/mascot.svg').replace(/<title>.*?<\/title>\s*/s, '');
 const pixel = read('src/assets/brand/mascot-pixel.svg').replace(/<title>.*?<\/title>\s*/s, '');
 const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
@@ -63,12 +63,11 @@ const onDark = (svg) => svg.replace(/stroke="#22140E" stroke-width="(16|34|10)"/
 // 1. Favicon and app icons
 out('public/favicon.svg', cupOnly(mascot).replace('viewBox="0 0 256 256"', 'viewBox="28 46 226 226"').replace(/\srole="img" aria-label="Tikawa"/, ''));
 await png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 46 226 226">${inner(cupOnly(mascot))}</svg>`, 'public/favicon-32.png', 32);
-const tile = (bg, body, pad = 0.14) => {
-  const s = 1024, m = s * pad;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}"><rect width="${s}" height="${s}" fill="${bg}"/>${place(body, m, m * 0.7, s - 2 * m)}</svg>`;
-};
-await png(tile(C.sun, inner(mascot)), 'public/apple-touch-icon.png', 180);
-await png(tile(C.sun, inner(mascot)), 'public/icon-512.png', 512);
+// App icons and the studio's social profile photo: the volume mascot on the night glow.
+const volume = read('src/assets/brand/mascot-volume.svg').replace(/<title>.*?<\/title>\s*/s, '');
+const appIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><radialGradient id="g"><stop offset="0" stop-color="#ff8c46" stop-opacity=".55"/><stop offset=".55" stop-color="#a594ff" stop-opacity=".22"/><stop offset="1" stop-color="#a594ff" stop-opacity="0"/></radialGradient></defs><rect width="256" height="256" fill="${C.night}"/><circle cx="128" cy="122" r="128" fill="url(#g)"/><g transform="translate(25.9 39.9) scale(.74)">${volume.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')}</g></svg>`;
+await png(appIcon, 'public/apple-touch-icon.png', 180);
+await png(appIcon, 'public/icon-512.png', 512);
 
 // 2. Share images (1200 x 630), French and English: halo and underline in the proposal's colours
 const defs = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${P.halo[0]}" stop-opacity=".75"/><stop offset=".55" stop-color="${P.halo[1]}" stop-opacity=".35"/><stop offset="1" stop-color="${P.halo[1]}" stop-opacity="0"/></radialGradient><linearGradient id="bar"><stop offset="0" stop-color="${P.bar[0]}"/><stop offset="1" stop-color="${P.bar[1]}"/></linearGradient></defs>`;
@@ -111,21 +110,7 @@ for (const kind of ['studio', 'games']) {
   out(`brand/logos/tikawa-${kind}-${proposal}-sombre.svg`, lockup(kind, true));
 }
 
-// 4. Social kit (brand/social): avatars (crop to a circle by the networks) and banners
-const avatar = (bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="${bg}"/>${place(body, 175, 150, 730)}</svg>`;
-await png(avatar(C.sun, inner(mascot)), 'brand/social/avatar-soleil.png', 1080);
-await png(avatar(C.cream, inner(mascot)), 'brand/social/avatar-creme.png', 1080);
-await png(avatar(C.night, inner(onDark(mascot))), 'brand/social/avatar-nuit.png', 1080);
+// 4. Social kit (brand/social): profile photos (crop to a circle by the networks).
+// Banners and posts: tools/social-export.mjs (npm run social).
+await png(appIcon, 'brand/social/photo-de-profil.png', 1080);
 await png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="${C.ink}"/><g transform="translate(160 150) scale(25)" shape-rendering="crispEdges">${inner(pixel).replace(/fill="#22140E"/, `fill="${C.cream}"`)}</g></svg>`, 'brand/social/avatar-tikawa-games.png', 1080);
-function banner(W, H, file) {
-  const s = H * 0.9;
-  const name = text(display, 'tikawa', H * 0.34, W * 0.06, H * 0.56, -0.045);
-  const line = text(body, 'Petits jeux, grands moments.', H * 0.085, W * 0.062, H * 0.74, 0);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${defs}<rect width="${W}" height="${H}" fill="${P.bg}"/>
-    <circle cx="${W * 0.8}" cy="${H * 0.55}" r="${H * 0.75}" fill="url(#halo)"/>
-    ${place(inner(P.dark ? onDark(mascot) : mascot), W * 0.8 - s / 2, H * 0.1, s)}
-    <path d="${name.d}" fill="${P.ink}"/><path d="${line.d}" fill="${P.ink}" fill-opacity=".75"/></svg>`;
-  return png(svg, file, W, H);
-}
-await banner(1500, 500, 'brand/social/banniere-x-bluesky.png');
-await banner(1584, 396, 'brand/social/banniere-linkedin.png');
