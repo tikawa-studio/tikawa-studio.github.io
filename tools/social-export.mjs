@@ -28,7 +28,7 @@ const stage = (zoom) => `<div class="stage" style="zoom:${zoom}">
   <div class="phone phone--b">${img('takitik/fr/1_board.png')}</div>
   <div class="tablet">${img('fish-and-chill/01_02_idle.png')}</div>
   ${volume('mascot')}
-  <span class="sticker sticker--1">3 jeux en route</span><span class="sticker sticker--2">Un café, une partie</span>
+  <span class="sticker sticker--1">3 jeux en route</span><span class="sticker sticker--2">Un café, une partie !</span>
 </div>`;
 
 const hero = ({ left, size, zoom, gap = 16, eyebrow = true }) => `<div class="row" style="left:${left}px;gap:${gap}px">
