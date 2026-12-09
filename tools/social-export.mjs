@@ -32,7 +32,7 @@ const stage = (zoom) => `<div class="stage" style="zoom:${zoom}">
   <div class="phone phone--b">${img('takitik/fr/1_board.png')}</div>
   <div class="tablet">${img('fish-and-chill/01_02_idle.png')}</div>
   ${volume('mascot')}
-  <span class="sticker sticker--1">3 jeux en route</span><span class="sticker sticker--2">Fait main en France</span>
+  <span class="sticker sticker--1">3 jeux en route</span><span class="sticker sticker--2">Jouez sans pression !</span>
 </div>`;
 
 const hero = ({ left, size, zoom, gap = 16, eyebrow = true }) => `<div class="row" style="left:${left}px;gap:${gap}px">
@@ -49,12 +49,12 @@ const sides = [['wild-wings/fr/4_lava.jpg', 40, 262, -10], ['takitik/fr/4_tour.p
 const post = `<div class="post">
   <p class="eyebrow">Bientôt</p>
   <h1><span class="hl">Takitik</span></h1>
-  <p class="display sub">Pions et cartes en équipe.</p>
+  <p class="display sub">Dans la famille des petits chevaux.</p>
   <div class="duo"><div class="stage__disc"></div>
     <div class="phone p1">${img('takitik/fr/1_board.png')}</div>
     <div class="phone p2">${img('takitik/fr/5_won.png')}</div>
     <span class="sticker sticker--2">Gros caractères</span></div>
-  <ul class="chips"><li class="chip">✓ Jusqu’à 6 joueurs</li><li class="chip">✓ Wi-Fi de la maison</li><li class="chip">✓ Sans compte</li></ul>
+  <ul class="chips"><li class="chip">✓ Jusqu’à 6 joueurs</li><li class="chip">✓ Hors ligne</li><li class="chip">✓ Gratuit</li></ul>
   <div class="foot"><span class="lockup lockup--sm">${volume('mascot lockup__mark', '30 64 222 178')}<span class="lockup__name">tikawa<span class="lockup__tag">studio</span></span></span><span class="muted">Google Play · App Store</span></div>
 </div>`;
 
