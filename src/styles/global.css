@@ -181,6 +181,8 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .mascot .m-stache { fill: var(--m-stache); }
 .mascot .m-steam { stroke: var(--m-steam); }
 .mascot--cup .m-steam, .mascot--cup .m-shine { display: none; }
+[data-theme='light'] .mascot .m-vapor { stroke: #9a4a2e; }
+[data-theme='light'] .mascot .m-glow { display: none; }
 .pixel-mascot .p-line { fill: var(--ink); }
 .mascot.is-animated .m-steam { transform-box: fill-box; transform-origin: 50% 100%; animation: steam 3.2s var(--ease) infinite; }
 .mascot.is-animated .m-eye ellipse { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }

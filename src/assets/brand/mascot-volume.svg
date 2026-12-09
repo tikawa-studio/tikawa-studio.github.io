@@ -7,8 +7,8 @@
   <linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#efd3b2"/></linearGradient>
   <filter id="f" filterUnits="userSpaceOnUse" x="-32" y="-32" width="320" height="320"><feGaussianBlur stdDeviation="6"/></filter></defs>
   <ellipse cx="128" cy="234" rx="84" ry="11" fill="#000" opacity=".6" filter="url(#f)"/>
-  <path d="M124 66c-15-10-11-23 3-29s15-19 3-28" fill="none" stroke="#ffb547" stroke-width="18" stroke-linecap="round" opacity=".8" filter="url(#f)"/>
-  <path d="M124 66c-15-10-11-23 3-29s15-19 3-28" fill="none" stroke="#ffe3c4" stroke-width="13" stroke-linecap="round"/>
+  <path class="m-glow" d="M124 66c-15-10-11-23 3-29s15-19 3-28" fill="none" stroke="#ffb547" stroke-width="18" stroke-linecap="round" opacity=".8" filter="url(#f)"/>
+  <path class="m-vapor" d="M124 66c-15-10-11-23 3-29s15-19 3-28" fill="none" stroke="#ffe3c4" stroke-width="13" stroke-linecap="round"/>
   <circle cx="208" cy="146" r="27" fill="none" stroke="url(#c)" stroke-width="19"/>
   <path d="M42 92h172v56c0 50-40 84-86 84s-86-34-86-84z" fill="url(#c)"/><path d="M58 112c0 52 14 80 38 98" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".35"/>
   <ellipse cx="128" cy="92" rx="86" ry="19" fill="url(#r)"/><ellipse cx="128" cy="94" rx="70" ry="12" fill="#2a150d"/><ellipse cx="128" cy="96" rx="52" ry="7" fill="#7a4526"/>
