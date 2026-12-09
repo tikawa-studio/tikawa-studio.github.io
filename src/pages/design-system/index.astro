@@ -1,23 +1,22 @@
 ---
-// Internal page to compare the two proposals, each in light and dark, and present the logo.
+// Internal reference page: the logo and the Nuit Torréfiée design system, in light and dark.
 // Not indexed, French only.
-// Delete it with src/data/proposals.ts once a proposal is chosen (README, « Choisir la proposition »).
 import Base from '../../layouts/Base.astro';
 import Mascot from '../../components/Mascot.astro';
 import PixelMascot from '../../components/PixelMascot.astro';
 import Brand from '../../components/Brand.astro';
-import { proposalInfo, themeNames } from '../../data/proposals';
+import { nuit, themeNames } from '../../data/proposals';
 import type { Theme } from '../../scripts/inline';
 const modes: Theme[] = ['light', 'dark'];
 const sizes = [16, 24, 32, 48, 64, 96, 160];
 ---
-<Base lang="fr" title="Design system : deux propositions" description="Deux propositions de design system, en clair et en sombre, et le logo de Tikawa Studio." altHref="/en/" noindex lockDs="compare">
+<Base lang="fr" title="Design system : Nuit Torréfiée" description="Le design system Nuit Torréfiée, en clair et en sombre, et le logo de Tikawa Studio." altHref="/en/" noindex>
   <header class="page-head">
     <div class="decor" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow">Design system · à choisir</p>
-      <h1>Une mascotte, deux façons de la mettre en scène.</h1>
-      <p class="lead">Le logo est le même partout. Ce qui change d’une proposition à l’autre : couleurs, typographies, formes et ambiance, et chacune existe en clair et en sombre. Comparez-les ici, puis parcourez tout le site : le sélecteur en bas de page change de proposition, la lune ou le soleil en haut change de mode.</p>
+      <p class="eyebrow">Design system</p>
+      <h1>Une mascotte, une ambiance&nbsp;: Nuit Torréfiée.</h1>
+      <p class="lead">Le logo est le même partout. Le site a une seule ambiance, Nuit Torréfiée, en sombre et en clair. Cette page réunit ses couleurs, ses polices et ses règles. La lune ou le soleil en haut de page change de mode.</p>
     </div>
   </header>
 
@@ -37,7 +36,7 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
             <li>Le contour encre (4 % de la largeur) détache la tasse de n’importe quel fond, photo comprise.</li>
             <li>La vapeur lui fait une mèche ; elle disparaît sous 32 px.</li>
             <li>En mode sombre, le contour prend la couleur du fond et la vapeur passe en clair, si bien que la tasse se découpe comme une enseigne.</li>
-            <li>La couleur dominante, le tomate, est la même dans les deux propositions et les deux modes.</li>
+            <li>La couleur dominante, le tomate, est la même dans les deux modes.</li>
           </ul>
           <h3>Nom de la mascotte</h3>
           <p>À vous de choisir. Quelques idées : <em>Kawa</em>, <em>Moustache</em>, <em>Monsieur Tik</em>.</p>
@@ -97,64 +96,58 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
   <section class="section" aria-labelledby="props-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Les propositions</p>
-        <h2 id="props-title">Deux ambiances, chacune en clair et en sombre.</h2>
-        <p class="lead">Chaque aperçu est dessiné avec les jetons de sa proposition et de son mode. Le site suit le réglage clair ou sombre de l’appareil ; les liens ouvrent tout le site dans le rendu choisi (pratique pour le faire essayer).</p>
+        <p class="eyebrow">L’ambiance</p>
+        <h2 id="props-title">{nuit.name}, en sombre et en clair.</h2>
+        <p class="lead">Chaque aperçu est dessiné avec les jetons de son mode. Le site suit le réglage clair ou sombre de l’appareil ; les liens ouvrent tout le site dans le mode choisi.</p>
       </div>
-      <div class="ds-props">
-        {proposalInfo.map((p, i) => (
-          <article class="ds-prop" aria-labelledby={`p-${p.id}`}>
-            <div class="ds-prop__intro">
-              <p class="ds-prop__num">Proposition {i + 1}</p>
-              <h3 id={`p-${p.id}`} class="ds-prop__name">{p.name}</h3>
-              <p class="ds-prop__mood">{p.mood}</p>
-              <p>{p.pitch}</p>
-              <p class="ds-prop__fonts"><strong>Titres</strong> {p.display} · <strong>Texte</strong> {p.body}</p>
-              <ul class="ds-traits">{p.traits.map((t) => <li>{t}</li>)}</ul>
-              <p class="ds-prop__for"><strong>Pour qui ?</strong> {p.forWhom}</p>
-              <p class="muted ds-prop__refs">Inspirations : {p.references}</p>
-            </div>
-            <div class="ds-modes">
-              {modes.map((m) => (
-                <section class="ds-mode" data-ds={p.id} data-theme={m} aria-label={`${p.name}, ${themeNames[m].toLowerCase()}`}>
-                  <p class="ds-mode__label">{themeNames[m]}{m === p.native && <span> · d’origine</span>}</p>
-                  <p class="ds-mode__mood">{p.modes[m].mood}</p>
-                  <div class="ds-mode__brand"><Brand /></div>
-                  <p class="ds-mode__display">Petits jeux, <span class="hl">grands moments.</span></p>
-                  <p class="ds-mode__body">Des jeux mobiles qui démarrent en une seconde et se lisent sans chercher ses lunettes.</p>
-                  <div class="btn-row">
-                    <span class="btn btn-primary">Découvrir</span>
-                    <span class="btn">Notre histoire</span>
-                  </div>
-                  <ul class="stats game--wild-wings" role="list">
-                    <li><strong>14</strong><span>mondes</span></li>
-                    <li><strong>200+</strong><span>compagnons</span></li>
-                    <li><strong>1</strong><span>doigt</span></li>
-                  </ul>
-                  <ul class="ds-swatches" role="list">
-                    {p.modes[m].palette.map((c) => (
-                      <li><span class="ds-swatch" data-token={c.token}></span><strong>{c.name}</strong><code>{c.hex}</code><span>{c.role}</span></li>
-                    ))}
-                  </ul>
-                  <a class="btn btn-primary ds-mode__go" href={`/?ds=${p.id}&theme=${m}`}>Voir le site en {themeNames[m].toLowerCase()} <span aria-hidden="true">→</span></a>
-                </section>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+      <article class="ds-prop" aria-labelledby="p-nuit">
+        <div class="ds-prop__intro">
+          <h3 id="p-nuit" class="ds-prop__name">{nuit.name}</h3>
+          <p class="ds-prop__mood">{nuit.mood}</p>
+          <p>{nuit.pitch}</p>
+          <p class="ds-prop__fonts"><strong>Titres</strong> {nuit.display} · <strong>Texte</strong> {nuit.body}</p>
+          <ul class="ds-traits">{nuit.traits.map((t) => <li>{t}</li>)}</ul>
+          <p class="ds-prop__for">{nuit.forWhom}</p>
+        </div>
+        <div class="ds-modes">
+          {modes.map((m) => (
+            <section class="ds-mode" data-theme={m} aria-label={`${nuit.name}, ${themeNames[m].toLowerCase()}`}>
+              <p class="ds-mode__label">{themeNames[m]}</p>
+              <p class="ds-mode__mood">{nuit.modes[m].mood}</p>
+              <div class="ds-mode__brand"><Brand /></div>
+              <p class="ds-mode__display">Petits jeux, <span class="hl">grands moments.</span></p>
+              <p class="ds-mode__body">Des jeux mobiles qui démarrent en une seconde et se lisent sans chercher ses lunettes.</p>
+              <div class="btn-row">
+                <span class="btn btn-primary">Découvrir</span>
+                <span class="btn">Notre histoire</span>
+              </div>
+              <ul class="stats game--wild-wings" role="list">
+                <li><strong>14</strong><span>mondes</span></li>
+                <li><strong>200+</strong><span>compagnons</span></li>
+                <li><strong>1</strong><span>doigt</span></li>
+              </ul>
+              <ul class="ds-swatches" role="list">
+                {nuit.modes[m].palette.map((c) => (
+                  <li><span class="ds-swatch" data-token={c.token}></span><strong>{c.name}</strong><code>{c.hex}</code><span>{c.role}</span></li>
+                ))}
+              </ul>
+              <a class="btn btn-primary ds-mode__go" href={`/?theme=${m}`}>Voir le site en {themeNames[m].toLowerCase()} <span aria-hidden="true">→</span></a>
+            </section>
+          ))}
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="section section--alt" aria-labelledby="common-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Commun aux deux</p>
-        <h2 id="common-title">Les règles qui ne changent pas.</h2>
+        <p class="eyebrow">Les règles</p>
+        <h2 id="common-title">Ce qui tient dans les deux modes.</h2>
       </div>
       <ul class="bento" role="list">
-        <li><h3>Accessibilité AA</h3><p>Texte à 4,5:1 au moins dans les quatre rendus, cibles tactiles de 48 px, focus toujours visible, animations coupées si le système le demande.</p></li>
-        <li><h3>Jetons, jamais de couleur en dur</h3><p>Chaque proposition est un jeu de jetons, et son autre mode un second jeu qui ne change que les couleurs (<code>src/styles/tokens.css</code>). Changer de proposition ou de mode ne touche pas au code des pages.</p></li>
+        <li><h3>Accessibilité AA</h3><p>Texte à 4,5:1 au moins dans les deux modes, cibles tactiles de 48 px, focus toujours visible, animations coupées si le système le demande.</p></li>
+        <li><h3>Jetons, jamais de couleur en dur</h3><p>Le mode sombre est un jeu de jetons, le mode clair un second jeu qui ne change que les couleurs (<code>src/styles/tokens.css</code>). Changer de mode ne touche pas au code des pages.</p></li>
         <li><h3>Polices auto-hébergées</h3><p>Aucune requête vers un autre site : pas de Google Fonts, pas de traceur.</p></li>
         <li><h3>Une couleur par jeu</h3><p>Soleil pour Takitik, vert pour Wild Wings, lagon pour Fish & Chill.</p></li>
         <li><h3>Mouvement avec retenue</h3><p>Apparitions au défilement, mascotte qui cligne des yeux, bandeau qui défile : tout s’arrête avec « réduire les animations ».</p></li>
@@ -204,14 +197,12 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
   .ds-games__mark :global(svg) { width: 100%; image-rendering: pixelated; }
   .ds-games__lockups { display: grid; gap: var(--space-5); justify-items: start; }
   @media (max-width: 760px) { .ds-games { grid-template-columns: 1fr; } }
-  .ds-props { display: grid; gap: var(--space-7); }
   .ds-prop { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
   @media (max-width: 1100px) { .ds-prop { grid-template-columns: 1fr; } }
   .ds-prop__intro > p { margin: 0 0 var(--space-3); }
-  .ds-prop__num { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   .ds-prop__name { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
   .ds-prop__mood { font-weight: 700; color: var(--link); }
-  .ds-prop__fonts, .ds-prop__for, .ds-prop__refs { font-size: var(--text-sm); }
+  .ds-prop__fonts, .ds-prop__for { font-size: var(--text-sm); }
   .ds-traits { margin: 0 0 var(--space-3); padding-left: 1.1em; font-size: var(--text-sm); }
   .ds-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   @media (max-width: 700px) { .ds-modes { grid-template-columns: 1fr; } }
@@ -219,11 +210,9 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
     display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5);
     background: var(--bg); color: var(--ink); border: var(--border-w) solid var(--border-c); border-radius: var(--radius-lg); box-shadow: var(--shadow);
   }
-  .ds-mode[data-ds='nuit'] { background: radial-gradient(70% 40% at 100% 0%, var(--glow-1), transparent 70%), radial-gradient(60% 30% at 0% 100%, var(--glow-2), transparent 70%), var(--bg); }
-  .ds-mode[data-ds='doux'] { border: 0; background: radial-gradient(70% 35% at 100% 0%, var(--tint-peach), transparent 70%), radial-gradient(60% 30% at 0% 100%, var(--tint-mint), transparent 70%), var(--bg); }
+  .ds-mode { background: radial-gradient(70% 40% at 100% 0%, var(--glow-1), transparent 70%), radial-gradient(60% 30% at 0% 100%, var(--glow-2), transparent 70%), var(--bg); }
   .ds-mode > p { margin: 0; }
   .ds-mode__label { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-  .ds-mode__label span { color: var(--muted); }
   .ds-mode__mood { color: var(--muted); margin-top: calc(-1 * var(--space-3)) !important; }
   .ds-mode__brand { padding: var(--space-4); border-radius: var(--radius); background: var(--surface); border: var(--border-w) solid var(--border-c); }
   .ds-mode__display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); }
@@ -239,5 +228,4 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
   .ds-swatch[data-token='bg'] { background: var(--bg); } .ds-swatch[data-token='ink'] { background: var(--ink); }
   .ds-swatch[data-token='primary'] { background: var(--primary); } .ds-swatch[data-token='accent'] { background: var(--accent); }
   .ds-swatch[data-token='hl-1'] { background: var(--hl-1); }
-  .ds-swatch[data-token='tint-peach'] { background: var(--tint-peach); } .ds-swatch[data-token='tint-mint'] { background: var(--tint-mint); }
 </style>

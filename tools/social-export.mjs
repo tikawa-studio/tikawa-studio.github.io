@@ -1,6 +1,5 @@
 // Social network banners and posts, drawn with the site's own stylesheets and rendered by the local Chrome.
-//   npm run social            -> brand/social/ (banners, "coming soon" post)
-//   npm run social -- doux    -> same in Matin Doux
+//   npm run social            -> brand/social/ (banners, "coming soon" post), in Nuit Torréfiée, dark
 // The profile photo comes from tools/brand-export.mjs (npm run brand).
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,13 +11,10 @@ import puppeteer from 'puppeteer-core';
 const root = new URL('../', import.meta.url);
 const url = (path) => new URL(path, root).href;
 const file = (path) => fileURLToPath(new URL(path, root));
-const proposal = process.argv[2] ?? 'nuit';
-if (!['nuit', 'doux'].includes(proposal)) throw new Error('Proposition inconnue : nuit ou doux');
-const theme = proposal === 'nuit' ? 'dark' : 'light';
 mkdirSync(file('brand/social'), { recursive: true });
 
 // HTML using the site's classes, shot at twice the CSS size.
-const css = ['unbounded/latin-700', 'inter/latin-400', 'inter/latin-600', 'inter/latin-700', 'fredoka/latin-600', 'figtree/latin-400', 'figtree/latin-700']
+const css = ['unbounded/latin-700', 'inter/latin-400', 'inter/latin-600', 'inter/latin-700']
   .map((f) => `node_modules/@fontsource/${f}.css`).concat('src/styles/tokens.css', 'src/styles/global.css');
 const img = (path) => `<img src="${url(`src/assets/games/${path}`)}" alt="">`;
 
@@ -61,7 +57,7 @@ const post = `<div class="post">
 const layout = `
   body { width: 100vw; height: 100vh; overflow: hidden; position: relative; isolation: isolate; line-height: 1.4; }
   h1, p { margin: 0; }
-  [data-ds='nuit'] .decor::after { background-image: url('${url('public/grain.svg')}'); }
+  :root .decor::after { background-image: url('${url('public/grain.svg')}'); }
   .row { position: absolute; top: 0; height: 100%; display: flex; align-items: center; }
   .row h1 { line-height: 1.04; white-space: nowrap; }
   .row .eyebrow { margin-bottom: 8px; }
@@ -105,7 +101,7 @@ try {
   const page = await browser.newPage();
   for (const [name, width, height, content] of shots) {
     const html = join(tmp, `${name}.html`);
-    writeFileSync(html, `<!doctype html><html lang="fr" data-ds="${proposal}" data-theme="${theme}"><meta charset="utf-8">
+    writeFileSync(html, `<!doctype html><html lang="fr" data-theme="dark"><meta charset="utf-8">
       ${css.map((f) => `<link rel="stylesheet" href="${url(f)}">`).join('')}<style>${layout}</style><body><div class="decor"></div>${content}</body></html>`);
     await page.setViewport({ width, height, deviceScaleFactor: 2 });
     await page.goto(pathToFileURL(html).href, { waitUntil: 'networkidle0' });

@@ -1,7 +1,6 @@
 // Exports the logo for the web and social networks, from src/assets/brand/.
 //   npm run brand            -> public/ (favicon, Apple icon, share images) and brand/ (logos, social kit),
-//                               in the colours and wordmark font of Nuit Torréfiée (the site's default)
-//   npm run brand -- doux    -> same for Matin Doux
+//                               in the colours and wordmark font of Nuit Torréfiée
 // Text is turned into outlines (opentype.js), so the files show the same everywhere.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -18,12 +17,7 @@ const out = (path, data) => {
 const png = (svg, path, w, h = w) =>
   sharp(Buffer.from(svg), { density: 300 }).resize(w, h).png({ compressionLevel: 9 }).toBuffer().then((b) => out(path, b));
 
-const proposal = process.argv[2] ?? 'nuit';
-const fonts = {
-  nuit: ['unbounded/files/unbounded-latin-700-normal.woff', 'inter/files/inter-latin-600-normal.woff'],
-  doux: ['fredoka/files/fredoka-latin-600-normal.woff', 'figtree/files/figtree-latin-700-normal.woff'],
-}[proposal];
-if (!fonts) throw new Error('Proposition inconnue : nuit ou doux');
+const fonts = ['unbounded/files/unbounded-latin-700-normal.woff', 'inter/files/inter-latin-600-normal.woff'];
 const font = (f) => {
   const raw = readFileSync(new URL(`node_modules/@fontsource/${f}`, root));
   return opentype.parse(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
@@ -53,11 +47,8 @@ const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s
 const cupOnly = (svg) => svg.replace(/<path class="m-steam"[^>]*\/>\s*/, '').replace(/<g class="m-shine"[^>]*>.*?<\/g>\s*/s, '');
 /** The mascot placed in a box (x, y, size) on a 256 grid. */
 const place = (body, x, y, size, grid = 256) => `<g transform="translate(${x} ${y}) scale(${size / grid})">${body}</g>`;
-/** Colours of the share image and banners, from src/styles/tokens.css (each proposal in its own mode). */
-const P = {
-  nuit: { bg: C.night, ink: '#FBEFE3', halo: ['#FF6E3C', '#A594FF'], bar: ['#FFB547', '#FF5B35'], dark: true },
-  doux: { bg: '#F7F3EE', ink: '#2A211D', halo: ['#FFD5C4', '#DFF1E7'], bar: ['#CF4529', '#CF4529'], dark: false },
-}[proposal];
+/** Colours of the share image and banners, from src/styles/tokens.css (dark mode). */
+const P = { bg: C.night, ink: '#FBEFE3', halo: ['#FF6E3C', '#A594FF'], bar: ['#FFB547', '#FF5B35'], dark: true };
 const onDark = (svg) => svg.replace(/stroke="#22140E" stroke-width="(16|34|10)"/g, `stroke="${C.cream}" stroke-width="$1"`);
 
 // 1. Favicon and app icons
@@ -69,7 +60,7 @@ const appIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><
 await png(appIcon, 'public/apple-touch-icon.png', 180);
 await png(appIcon, 'public/icon-512.png', 512);
 
-// 2. Share images (1200 x 630), French and English: halo and underline in the proposal's colours
+// 2. Share images (1200 x 630), French and English: halo and underline in the theme's colours
 const defs = `<defs><radialGradient id="halo"><stop offset="0" stop-color="${P.halo[0]}" stop-opacity=".75"/><stop offset=".55" stop-color="${P.halo[1]}" stop-opacity=".35"/><stop offset="1" stop-color="${P.halo[1]}" stop-opacity="0"/></radialGradient><linearGradient id="bar"><stop offset="0" stop-color="${P.bar[0]}"/><stop offset="1" stop-color="${P.bar[1]}"/></linearGradient></defs>`;
 function share(tagline, file) {
   const W = 1200, H = 630;
@@ -106,8 +97,8 @@ function lockup(kind, dark) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 270"${kind === 'games' ? ' shape-rendering="crispEdges"' : ''} role="img" aria-label="Tikawa ${kind === 'games' ? 'Games' : 'Studio'}">${mark}<path d="${name.d}" fill="${ink}"/><path d="${tag.d}" fill="${ink}" fill-opacity=".65"/></svg>`;
 }
 for (const kind of ['studio', 'games']) {
-  out(`brand/logos/tikawa-${kind}-${proposal}.svg`, lockup(kind, false));
-  out(`brand/logos/tikawa-${kind}-${proposal}-sombre.svg`, lockup(kind, true));
+  out(`brand/logos/tikawa-${kind}-nuit.svg`, lockup(kind, false));
+  out(`brand/logos/tikawa-${kind}-nuit-sombre.svg`, lockup(kind, true));
 }
 
 // 4. Social kit (brand/social): profile photos (crop to a circle by the networks).
