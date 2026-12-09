@@ -1,21 +1,16 @@
 ---
-// Fonts of the two proposals, self-hosted (no request to another site). A browser only
-// downloads the ones the page uses. Keep only the chosen proposal's once it is picked.
+// Fonts, self-hosted (no request to another site).
 import '@fontsource/unbounded/latin-700.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
-import '@fontsource/fredoka/latin-600.css';
-import '@fontsource/figtree/latin-400.css';
-import '@fontsource/figtree/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DsSwitcher from '../components/DsSwitcher.astro';
 import { ui, type Lang, type PageKey } from '../i18n/ui';
 import { site } from '../data/site';
-import { themeBoot, themeSwitch, dsBoot, dsSwitch, sha256 } from '../scripts/inline';
+import { themeBoot, themeSwitch, sha256 } from '../scripts/inline';
 
 interface Props {
   lang: Lang;
@@ -28,21 +23,19 @@ interface Props {
   image?: string;
   jsonLd?: object[];
   noindex?: boolean;
-  /** Fixed proposal for this page, ignoring the switcher (the comparison page uses 'compare'). */
-  lockDs?: string;
 }
-const { lang, title, description, altHref, current, image, jsonLd = [], noindex = false, lockDs } = Astro.props;
+const { lang, title, description, altHref, current, image, jsonLd = [], noindex = false } = Astro.props;
 const t = ui[lang];
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const alternate = new URL(altHref, site.url).href;
 const [frHref, enHref] = lang === 'fr' ? [canonical, alternate] : [alternate, canonical];
 const fullTitle = title === site.name ? `${site.name} · ${lang === 'fr' ? 'petits jeux, grands moments' : 'small games, big moments'}` : `${title} · ${site.name}`;
 // Astro hashes only the scripts it bundles: declare the inline ones for the meta CSP.
-for (const code of [themeBoot, themeSwitch, dsBoot, dsSwitch]) Astro.csp?.insertScriptHash(sha256(code));
+for (const code of [themeBoot, themeSwitch]) Astro.csp?.insertScriptHash(sha256(code));
 const ogImage = image ? new URL(image, site.url).href : new URL(lang === 'fr' ? '/og-default.png' : '/og-default-en.png', site.url).href;
 ---
 <!doctype html>
-<html lang={lang} data-ds={lockDs ?? 'nuit'} data-ds-lock={lockDs ? '' : undefined}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,7 +64,6 @@ const ogImage = image ? new URL(image, site.url).href : new URL(lang === 'fr' ? 
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={themeBoot} />
-    <script is:inline set:html={dsBoot} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
@@ -81,8 +73,6 @@ const ogImage = image ? new URL(image, site.url).href : new URL(lang === 'fr' ? 
       <slot />
     </main>
     <Footer lang={lang} />
-    {site.showProposals && !lockDs && <DsSwitcher />}
     <script is:inline set:html={themeSwitch} />
-    <script is:inline set:html={dsSwitch} />
   </body>
 </html>

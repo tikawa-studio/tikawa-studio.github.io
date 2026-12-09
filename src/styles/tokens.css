@@ -1,16 +1,15 @@
-/* Tikawa Studio : design tokens, deux propositions, chacune en clair et en sombre.
-   Chaque proposition est un jeu de jetons sous [data-ds="…"], et son autre mode un bloc
-   [data-ds="…"][data-theme="…"] qui ne change que les couleurs. Les composants n'utilisent que
-   ces jetons : changer de proposition ou de mode change les valeurs, pas le code.
+/* Tikawa Studio : design tokens, thème Nuit Torréfiée, en sombre et en clair.
+   Sombre par défaut (:root) ; le mode clair est un bloc [data-theme='light'], placé après, qui ne change que les couleurs
+   (fond crème, mêmes dégradés, lueurs en reflets chauds). Les composants n'utilisent que ces jetons :
+   changer de mode change les valeurs, pas le code.
    data-theme est posé sur <html> avant l'affichage (src/scripts/inline.ts) : choix gardé, sinon
-   réglage du système. Une fois la proposition choisie, ses deux blocs seuls restent ici
-   (voir README, « Choisir la proposition »).
-   Contrastes vérifiés WCAG 2.2 AA dans les quatre rendus : texte >= 4,5:1 sur bg, bg-alt,
-   surface et pastels ; grands titres en couleur >= 3:1. */
+   réglage du système. La page /design-system/ imbrique les deux modes, d'où [data-theme] et pas :root[data-theme].
+   Contrastes vérifiés WCAG 2.2 AA dans les deux modes : texte >= 4,5:1 sur bg, bg-alt et surface ;
+   grands titres en couleur >= 3:1. */
 
-/* 1. Nuit Torréfiée : lueurs caramel et violettes, verre dépoli, titres larges.
-   Sombre par défaut. */
-[data-ds='nuit'] {
+/* Sombre : lueurs caramel et violettes, verre dépoli, titres larges. */
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0e0a09;
   --bg-alt: #161010;
@@ -67,8 +66,8 @@
   --m-steam: #fbefe3;
 }
 
-/* Nuit Torréfiée, clair : fond crème, mêmes dégradés, lueurs en reflets chauds. */
-[data-ds='nuit'][data-theme='light'] {
+/* Clair : fond crème, mêmes dégradés, lueurs en reflets chauds. */
+[data-theme='light'] {
   color-scheme: light;
   --bg: #fbf5ee;
   --bg-alt: #f4eadf;
@@ -101,116 +100,12 @@
   --m-steam: #1a1210;
 }
 
-/* 2. Matin Doux : aéré, pastels, grandes rondeurs, ombres diffuses. Clair par défaut.
-   La page de comparaison (data-ds="compare") prend ces jetons pour son propre habillage. */
-[data-ds='doux'],
-[data-ds='compare'] {
-  color-scheme: light;
-  --bg: #f7f3ee;
-  --bg-alt: #efe8df;
-  --surface: #ffffff;
-  --surface-2: #fbf8f4;
-  --ink: #2a211d;
-  --muted: #6b5d55;
-  --line: rgb(42 33 29 / 0.08);
-  --border-c: rgb(42 33 29 / 0.07);
-  --border-w: 1px;
-  --primary: #2a211d;
-  --primary-ink: #ffffff;
-  --primary-hover: #45372f;
-  --primary-text: #2a211d;
-  --accent: #cf4529;
-  --accent-ink: #ffffff;
-  --link: #b0412a;
-  --focus: #2a211d;
-  --header-bg: rgb(247 243 238 / 0.82);
-  --chip-bg: #ffffff;
-  --inverse-bg: #2a211d;
-  --inverse-ink: #f7f3ee;
-  --store-edge: #111111;
-  --grad-primary: var(--primary);
-  --hl-1: var(--accent);
-  --hl-2: var(--accent);
-  --hl-3: var(--accent);
-  --glass: var(--surface);
-  --glass-strong: var(--surface);
-  --glow-1: transparent;
-  --glow-2: transparent;
-  --grain: 0;
-  /* Un pastel par bloc */
-  --tint-peach: #ffe1d3;
-  --tint-coral: #ffd5c4;
-  --tint-mint: #dff1e7;
-  --tint-butter: #fff1c2;
-  --tint-sky: #e6ecff;
-  --tint-lilac: #f3e9ff;
-  --shadow-sm: 0 1px 2px rgb(42 33 29 / 0.05), 0 6px 16px rgb(42 33 29 / 0.06);
-  --shadow: 0 2px 4px rgb(42 33 29 / 0.04), 0 18px 40px -12px rgb(42 33 29 / 0.16);
-  --shadow-hover: 0 2px 4px rgb(42 33 29 / 0.04), 0 30px 60px -18px rgb(42 33 29 / 0.26);
-  --lift: translateY(-6px);
-  --radius-sm: 16px;
-  --radius: 32px;
-  --radius-lg: 44px;
-  --radius-btn: 999px;
-  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
-  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.01em;
-  --display-leading: 1.04;
-  --game-mix: 26%;
-  --m-line: #2a211d;
-  --m-cup: #ff5b35;
-  --m-rim: #ff8e6e;
-  --m-coffee: #3a2016;
-  --m-eye: #2a211d;
-  --m-stache: #fff4e4;
-  --m-steam: #2a211d;
-}
-
-/* Matin Doux, sombre : un salon tamisé, pastels chocolat, cuivre et sauge. */
-[data-ds='doux'][data-theme='dark'],
-[data-ds='compare'][data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #1b1714;
-  --bg-alt: #231d19;
-  --surface: #2a231f;
-  --surface-2: #312924;
-  --ink: #f5ede5;
-  --muted: #bfaea2;
-  --line: rgb(245 237 229 / 0.08);
-  --border-c: rgb(245 237 229 / 0.08);
-  --primary: #f5ede5;
-  --primary-ink: #1b1714;
-  --primary-hover: #ffffff;
-  --primary-text: #f5ede5;
-  --accent: #ff8466;
-  --accent-ink: #1b1714;
-  --link: #ffa58c;
-  --focus: #f5ede5;
-  --header-bg: rgb(27 23 20 / 0.82);
-  --chip-bg: #2a231f;
-  --inverse-bg: #110e0c;
-  --inverse-ink: #f5ede5;
-  --store-edge: rgb(255 255 255 / 0.35);
-  --tint-peach: #43302a;
-  --tint-coral: #4d3329;
-  --tint-mint: #22352c;
-  --tint-butter: #3d3524;
-  --tint-sky: #272e44;
-  --tint-lilac: #342b40;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.25);
-  --shadow: 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 40px -12px rgb(0 0 0 / 0.5);
-  --shadow-hover: 0 2px 4px rgb(0 0 0 / 0.25), 0 30px 60px -18px rgb(0 0 0 / 0.65);
-  --m-line: #1b1714;
-  --m-steam: #f5ede5;
-}
-
 /* Couleurs des jeux : les mêmes partout (texte encre dessus : >= 7:1). */
 .game--takitik { --game: #ffc531; }
 .game--wild-wings { --game: #7acb5a; }
 .game--fish-and-chill { --game: #4cc3dc; }
 
-/* Commun aux deux propositions */
+/* Commun aux deux modes */
 :root {
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
@@ -237,7 +132,7 @@
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-[data-ds] {
+html {
   font-family: var(--font-body);
   color: var(--ink);
 }

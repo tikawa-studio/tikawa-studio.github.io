@@ -4,8 +4,6 @@ export const TODO_LEGAL = 'À COMPLÉTER';
 
 export const site = {
   name: 'Tikawa Studio',
-  /** Shows the design-system switcher and the /design-system/ page while a proposal is being chosen. */
-  showProposals: true,
   url: 'https://tikawa-studio.fr',
   contactEmail: 'contact@tikawa-studio.fr',
   publisher: {
