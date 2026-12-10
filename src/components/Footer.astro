@@ -1,5 +1,7 @@
 ---
 import Brand from './Brand.astro';
+import Socials from './Socials.astro';
+import { analyticsToken } from '../data/analytics.mjs';
 import { ui, paths, gamePath, type Lang } from '../i18n/ui';
 import { games } from '../data/games';
 interface Props { lang: Lang; }
@@ -12,6 +14,7 @@ const t = ui[lang];
       <div class="footer-brand">
         <a class="brand" href={paths.home[lang]} aria-label={t.homeLink}><Brand /></a>
         <p>{t.footerTagline}</p>
+        <Socials label={t.follow} />
       </div>
       <nav aria-labelledby="footer-games">
         <h2 id="footer-games">{t.nav.games}</h2>
@@ -22,6 +25,7 @@ const t = ui[lang];
         <ul>
           <li><a href={paths.studio[lang]}>{t.nav.studio}</a></li>
           <li><a href={paths.contact[lang]}>{t.nav.contact}</a></li>
+          <li><a href={paths.press[lang]}>{t.press}</a></li>
           <li><a href={paths.legal[lang]}>{t.legal}</a></li>
           <li><a href={paths.privacy[lang]}>{t.privacy}</a></li>
         </ul>
@@ -30,7 +34,7 @@ const t = ui[lang];
     <p class="footer-big" aria-hidden="true">tikawa</p>
     <div class="footer-legal">
       <p>© 2026 Tikawa Studio · {t.madeIn}</p>
-      <p>{t.noTracker}</p>
+      <p>{analyticsToken ? t.noCookie : t.noTracker}</p>
     </div>
   </div>
 </footer>

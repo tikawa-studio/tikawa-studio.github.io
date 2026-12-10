@@ -7,8 +7,8 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
-  fr: { title: 'Nos jeux', description: 'Takitik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', eyebrow: 'Nos jeux', h1: 'Choisissez votre prochain bon moment.', lead: 'Un jeu de pions en équipe, un jeu d’arcade où l’on sauve des animaux et un jeu de pêche pour souffler. Les trois sont gratuits et se jouent sans compte.' },
-  en: { title: 'Our games', description: 'Takitik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', eyebrow: 'Our games', h1: 'Pick your next good time.', lead: 'A team game of pawns, an arcade game where you rescue animals and a fishing game to unwind. All three are free and need no account.' },
+  fr: { title: 'Nos jeux', description: 'Takitik, Kategorik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', eyebrow: 'Nos jeux', h1: 'Choisissez votre prochain bon moment.', lead: 'Un jeu de pions en équipe, une patience de mots et d’images, un jeu d’arcade où l’on sauve des animaux et un jeu de pêche pour souffler. Les quatre sont gratuits et se jouent sans compte.' },
+  en: { title: 'Our games', description: 'Takitik, Kategorik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', eyebrow: 'Our games', h1: 'Pick your next good time.', lead: 'A team game of pawns, a word and picture solitaire, an arcade game where you rescue animals and a fishing game to unwind. All four are free and need no account.' },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.games[other]} current="games">

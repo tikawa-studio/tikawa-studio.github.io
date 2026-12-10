@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Socials from '../components/Socials.astro';
+import { games, icon, feature, shot } from '../data/games';
+import { paths, gamePath, ui, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const c = {
+  fr: {
+    title: 'Presse', description: 'Fiche d’identité, logos et captures de Tikawa Studio et de ses jeux, pour les journalistes et les créateurs de contenu.',
+    lead: 'De quoi parler du studio et de ses jeux. Pour une question ou une interview, écrivez-nous.',
+    facts: 'Fiche d’identité', about: 'En quelques lignes',
+    boiler: 'Tikawa Studio est un studio français indépendant de jeux mobiles. Ses jeux démarrent sans compte, s’affichent en gros caractères et se jouent en famille.',
+    labels: { studio: 'Studio', publisher: 'Éditeur', place: 'Lieu', engine: 'Moteur', status: 'Statut', mail: 'E-mail', web: 'Site' },
+    games: 'Les jeux', platforms: 'Plateformes', languages: 'Langues', files: 'Fichiers', ico: 'Icône', banner: 'Bannière', shot: 'Capture',
+    logos: 'Logos', light: 'sur fond clair', dark: 'sur fond sombre', mascot: 'Mascotte', cup: 'Tasse',
+    use: 'Vous pouvez utiliser ces logos et ces captures pour parler de Tikawa Studio et de ses jeux.',
+  },
+  en: {
+    title: 'Press', description: 'Fact sheet, logos and screenshots of Tikawa Studio and its games, for journalists and content creators.',
+    lead: 'What you need to talk about the studio and its games. For a question or an interview, write to us.',
+    facts: 'Fact sheet', about: 'In a few lines',
+    boiler: 'Tikawa Studio is an independent French mobile game studio. Its games start without an account, use large print and are made to play with family.',
+    labels: { studio: 'Studio', publisher: 'Publisher', place: 'Location', engine: 'Engine', status: 'Status', mail: 'E-mail', web: 'Website' },
+    games: 'The games', platforms: 'Platforms', languages: 'Languages', files: 'Files', ico: 'Icon', banner: 'Banner', shot: 'Screenshot',
+    logos: 'Logos', light: 'for light backgrounds', dark: 'for dark backgrounds', mascot: 'Mascot', cup: 'Cup',
+    use: 'You may use these logos and screenshots to write about Tikawa Studio and its games.',
+  },
+}[lang];
+const facts: [string, string][] = [
+  [c.labels.studio, site.name], [c.labels.publisher, site.publisher.name], [c.labels.place, site.publisher.address],
+  [c.labels.engine, 'Godot'], [c.labels.status, site.publisher.status[lang]],
+];
+const files = import.meta.glob<string>('../../brand/logos/*.svg', { eager: true, query: '?url', import: 'default' });
+const logo = (name: string) => files[`../../brand/logos/${name}.svg`];
+const logos = [
+  { file: 'tikawa-studio-nuit', label: `Tikawa Studio, ${c.light}`, theme: 'light' },
+  { file: 'tikawa-studio-nuit-sombre', label: `Tikawa Studio, ${c.dark}`, theme: 'dark' },
+  { file: 'tikawa-games-nuit', label: `Tikawa Games, ${c.light}`, theme: 'light' },
+  { file: 'tikawa-games-nuit-sombre', label: `Tikawa Games, ${c.dark}`, theme: 'dark' },
+  { file: 'tikawa-mascotte', label: c.mascot, theme: 'light' },
+  { file: 'tikawa-tasse', label: c.cup, theme: 'light' },
+];
+---
+<Base lang={lang} title={c.title} description={c.description} altHref={paths.press[other]}>
+  <div class="wrap">
+    <header class="page-head"><h1>{c.title}</h1><p class="lead">{c.lead}</p></header>
+    <div class="doc">
+      <h2>{c.facts}</h2>
+      <dl class="info-list">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        <div><dt>{c.labels.mail}</dt><dd><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></dd></div>
+        <div><dt>{c.labels.web}</dt><dd><a href={paths.home[lang]}>tikawa-studio.fr</a></dd></div>
+      </dl>
+      <h2>{c.about}</h2>
+      <p>{c.boiler}</p>
+
+      <h2>{c.games}</h2>
+      {games.map((g) => (
+        <section class="panel" aria-labelledby={`press-${g.slug}`}>
+          <h3 id={`press-${g.slug}`}><a href={gamePath(lang, g.slug)}>{g.name}</a></h3>
+          <p><span class="status">{g.status[lang]}</span></p>
+          <p>{g.short[lang]}</p>
+          <p class="muted">{c.platforms} : {g.facts.platforms[lang]}. {c.languages} : {g.facts.languages[lang]}.</p>
+          <p>{c.files} :{' '}
+            <a href={icon(g).src} download>{c.ico}</a>{', '}
+            <a href={feature(g, lang).src} download>{c.banner}</a>
+            {g.shots.map((s, i) => (<>{', '}<a href={shot(g, s, lang).src} download>{c.shot} {i + 1}</a></>))}
+          </p>
+        </section>
+      ))}
+
+      <h2>{c.logos}</h2>
+      <ul class="press-logos" role="list">
+        {logos.map((l) => (
+          <li>
+            <div class="press-logo" data-theme={l.theme}><img src={logo(l.file)} alt="" loading="lazy" /></div>
+            <a href={logo(l.file)} download={`${l.file}.svg`}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p>{c.use}</p>
+
+      <h2>{t.follow}</h2>
+      <Socials label={t.follow} />
+    </div>
+  </div>
+</Base>

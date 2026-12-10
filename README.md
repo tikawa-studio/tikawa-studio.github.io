@@ -37,6 +37,14 @@ Le site suit le réglage de l'appareil ; le bouton lune/soleil de l'en-tête cha
 - La page `/design-system/` (non indexée) montre le logo, la palette et les règles dans les deux modes. Ses valeurs sont dans `src/data/proposals.ts` ; les recopier si un jeton change.
 - `npm run brand` et `npm run social` exportent les logos, l'image de partage et les bannières dans ce thème.
 
+## Réseaux, presse, liens courts et mesure
+
+- `src/data/site.ts` : les comptes du studio (`null` tant qu'un compte n'est pas ouvert), affichés en pied de page, sur Contact, sur Presse et dans les données structurées.
+- `src/data/howto.ts` : les pages « Comment jouer », écrites d'après l'écran des règles de chaque jeu.
+- `/presse/` et `/en/press/` : fiche du studio, jeux, logos de `brand/logos/` et captures.
+- `/go/flyer/`, `/go/instagram/`, etc. : liens courts qui renvoient à la fiche de Takitik. Ne pas les retirer : des QR codes imprimés pointeront dessus.
+- `src/data/analytics.mjs` : jeton public Cloudflare Web Analytics (sans cookie). `null` par défaut : rien n'est chargé. Avec un jeton, la politique de sécurité, le pied de page et la page Confidentialité suivent tout seuls.
+
 ## Mise en ligne
 
 1. Créer le dépôt GitHub et pousser `main`.
@@ -44,4 +52,4 @@ Le site suit le réglage de l'appareil ; le bouton lune/soleil de l'en-tête cha
 3. Chez le registraire du domaine : enregistrements A vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (et AAAA `2606:50c0:8000::153` à `8003::153`), CNAME `www` vers `<compte>.github.io`.
 4. Settings > Pages : domaine `tikawa-studio.fr`, puis « Enforce HTTPS ».
 
-Le site ne pose ni cookie ni traceur et ne charge rien d'un autre domaine (polices auto-hébergées, CSP en balise meta).
+Le site ne pose aucun cookie et ne charge rien d'un autre domaine tant que le jeton de mesure est `null` (polices auto-hébergées, CSP en balise meta).

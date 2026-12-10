@@ -6,7 +6,8 @@ import GameCard from '../components/GameCard.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import Gallery from '../components/Gallery.astro';
 import { games, icon, feature, shot, type Game } from '../data/games';
-import { paths, gamePath, ui, type Lang } from '../i18n/ui';
+import { paths, gamePath, howToPath, ui, type Lang } from '../i18n/ui';
+import { howTos } from '../data/howto';
 import { site } from '../data/site';
 
 interface Props { lang: Lang; game: Game; }
@@ -126,6 +127,7 @@ const ld = [
             ))}
           </ul>
           <p>{g.closing[lang]}</p>
+          {howTos[g.slug] && <p><a class="btn" href={howToPath(lang, g.slug)}>{t.howTo} {g.name}<span aria-hidden="true"> →</span></a></p>}
         </section>
         <section class="news" aria-labelledby="news">
           <h2 id="news">{L.news}</h2>

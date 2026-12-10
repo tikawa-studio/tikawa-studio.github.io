@@ -1,0 +1,6 @@
+---
+import { analyticsToken } from '../data/analytics.mjs';
+---
+{analyticsToken && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+)}

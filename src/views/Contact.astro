@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { paths, type Lang } from '../i18n/ui';
+import Socials from '../components/Socials.astro';
+import { paths, ui, type Lang } from '../i18n/ui';
 import { site, hasEmail } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const t = ui[lang];
 const c = {
   fr: { title: 'Contact', description: 'Écrire à Tikawa Studio : questions sur un jeu, problème technique, presse ou partenariat.', lead: 'Une question sur un jeu, un souci technique, une demande presse ? Écrivez-nous.', mail: 'Par e-mail', tips: 'Pour un problème dans un jeu, indiquez le nom du jeu, le modèle de votre téléphone et ce qui s’est passé. Cela nous aide à répondre vite.', delay: 'Nous répondons en général sous quelques jours.' },
   en: { title: 'Contact', description: 'Write to Tikawa Studio: questions about a game, technical issues, press or partnerships.', lead: 'A question about a game, a technical issue, a press request? Write to us.', mail: 'By e-mail', tips: 'For a problem in a game, tell us the game’s name, your phone model and what happened. It helps us answer quickly.', delay: 'We usually reply within a few days.' },
@@ -22,6 +24,9 @@ const c = {
         <p class="muted">{c.delay}</p>
       </div>
       <p>{c.tips}</p>
+      <h2>{t.follow}</h2>
+      <Socials label={t.follow} />
+      <p><a href={paths.press[lang]}>{t.press}</a></p>
     </div>
   </div>
 </Base>

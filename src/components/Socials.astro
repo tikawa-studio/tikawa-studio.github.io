@@ -1,0 +1,10 @@
+---
+import { socials } from '../data/site';
+interface Props { label: string; }
+const { label } = Astro.props;
+---
+{socials.length > 0 && (
+  <ul class="socials" role="list" aria-label={label}>
+    {socials.map((a) => <li><a href={a.url} rel="me noopener">{a.name}</a></li>)}
+  </ul>
+)}

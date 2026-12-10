@@ -202,6 +202,111 @@ export const games: Game[] = [
     ],
   },
   {
+    slug: 'kategorik',
+    name: 'Kategorik',
+    storeTitle: { fr: 'Kategorik : la patience des catégories', en: 'Kategorik: The Category Solitaire' },
+    kicker: { fr: 'Patience de mots et d’images', en: 'Word and picture solitaire' },
+    tagline: { fr: 'Rangez les mots, trouvez les catégories', en: 'Sort the words, find the categories' },
+    pitch: {
+      fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver. Chaque carte doit rejoindre les siennes avant la fin des coups. Il n’y a pas de chrono et le texte est en gros caractères.',
+      en: 'Cards with words or pictures, and hidden categories to find. Each card has to join its own before the moves run out. There is no timer and the text is in large print.',
+    },
+    stats: [
+      { value: '300', label: { fr: 'niveaux', en: 'levels' } },
+      { value: '200+', label: { fr: 'catégories', en: 'categories' } },
+      { value: '9', label: { fr: 'langues', en: 'languages' } },
+    ],
+    short: {
+      fr: 'Une patience avec des mots et des images à ranger par catégories, sans chrono.',
+      en: 'A solitaire where you sort words and pictures into categories, with no timer.',
+    },
+    intro: {
+      fr: [
+        'Kategorik est une patience où les cartes portent des mots ou des images. Des catégories se cachent dedans : des fromages, des capitales, des choses rouges.',
+        'Posez une carte catégorie en haut, puis rangez-y ses cartes avant la fin des coups. Quand elles y sont toutes, la catégorie s’envole et libère sa place.',
+      ],
+      en: [
+        'Kategorik is a solitaire where the cards carry words or pictures. Categories hide among them: cheeses, capital cities, red things.',
+        'Put a category card at the top, then sort its cards onto it before the moves run out. When they are all there, the category flies away and frees its slot.',
+      ],
+    },
+    sections: [
+      {
+        title: { fr: 'À votre rythme', en: 'At your own pace' },
+        items: {
+          fr: ['Pas de chrono : prenez le temps de chercher', 'Gros caractères, et une « Grande taille » en trois colonnes de cartes plus grandes', '« Annuler » est gratuit et sans limite', 'Un indice quand vous coincez, payé avec les pièces gagnées en jouant'],
+          en: ['No timer: take the time to think', 'Large print, and a “Large size” with three columns of bigger cards', '“Undo” is free and unlimited', 'A hint when you are stuck, paid with coins you earn by playing'],
+        },
+      },
+      {
+        title: { fr: 'Des mots et des images', en: 'Words and pictures' },
+        items: {
+          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 200 catégories, dont certaines propres à la France et à la Suisse', '300 niveaux dans les 9 langues, plus 30 pour la France et 30 pour la Suisse', 'Chaque niveau peut se finir avec les coups donnés'],
+          en: ['Cards with a word, a picture, or both', 'More than 200 categories, some of them made for France and Switzerland', '300 levels in the 9 languages, plus 30 for France and 30 for Switzerland', 'Every level can be finished with the moves given'],
+        },
+      },
+      {
+        title: { fr: 'Et aussi', en: 'And also' },
+        items: {
+          fr: [
+            'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
+            'Quatre thèmes d’affichage',
+            'Des missions du jour, des succès et des avatars',
+            'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc',
+          ],
+          en: [
+            'A daily challenge: the same level for everyone, with a grid of your moves to share',
+            'Four display themes',
+            'Daily missions, achievements and avatars',
+            'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish',
+          ],
+        },
+      },
+    ],
+    closing: {
+      fr: 'Le jeu est gratuit, avec des publicités entre les niveaux, jamais au milieu. Un achat unique les retire, proposé à partir de 16 ans. Il n’y a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.',
+      en: 'The game is free, with ads between levels, never in the middle of one. A one-time purchase removes them, offered from age 16. There is no account and no server: your settings and your games stay on your phone.',
+    },
+    whatsNew: {
+      fr: 'Kategorik se prépare pour sa sortie : les 300 niveaux, le défi du jour et les neuf langues sont déjà là.',
+      en: 'Kategorik is getting ready for release: the 300 levels, the daily challenge and the nine languages are already in.',
+    },
+    highlights: {
+      fr: ['Sans chrono', 'Gros caractères', '9 langues'],
+      en: ['No timer', 'Large print', '9 languages'],
+    },
+    facts: {
+      genre: { fr: 'Jeu de cartes, patience', en: 'Card game, solitaire' },
+      players: { fr: '1 joueur', en: 'Single player' },
+      modes: { fr: 'Niveaux et défi du jour', en: 'Levels and daily challenge' },
+      languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish' },
+      rating: { fr: 'Classification en cours', en: 'Rating pending' },
+      audience: { fr: 'Adultes et seniors, en famille', en: 'Adults and seniors, with family' },
+      platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
+      offline: { fr: 'Oui, sans compte ni serveur', en: 'Yes, no account and no server' },
+      ads: { fr: 'Oui, entre les niveaux', en: 'Yes, between levels' },
+      iap: { fr: 'Achat unique « Sans publicité »', en: 'One-time “No ads” purchase' },
+      version: '0.1.0',
+    },
+    status: { fr: 'En préparation', en: 'In the works' },
+    storeUrls: { play: null, appStore: null },
+    privacyUrl: null,
+    dataSafety: {
+      fr: 'Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Au premier lancement, le jeu demande le mois et l’année de naissance et ne garde que la tranche d’âge. Les publicités (Google AdMob) peuvent utiliser l’adresse IP et des informations sur l’appareil, et l’identifiant publicitaire seulement avec votre accord, à partir de 16 ans.',
+      en: 'The studio collects no data: no account, everything stays on your phone. At first launch, the game asks for your month and year of birth and keeps only the age range. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16.',
+    },
+    orientation: 'portrait',
+    // Screens drawn by the game itself (solitaire repository).
+    shotsByLang: true,
+    shots: [
+      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes en timbres avec des mots et des images, et la pioche en bas', en: 'The board: stamp-shaped cards with words and pictures, and the draw pile at the bottom' } },
+      { file: '2_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
+      { file: '3_home.png', alt: { fr: 'L’accueil : une carte postale, les missions du jour et le bouton Jouer', en: 'The home screen: a postcard, the daily missions and the Play button' } },
+      { file: '4_daily.png', alt: { fr: 'Le défi du jour, avec sa date et le nombre de catégories à trouver', en: 'The daily challenge, with its date and the number of categories to find' } },
+      { file: '5_rules.png', alt: { fr: 'Les règles du jeu, avec chaque sorte de carte dessinée', en: 'The rules of the game, with each kind of card drawn' } },
+    ],
+  },
+  {
     slug: 'wild-wings',
     name: 'Wild Wings',
     storeTitle: { fr: 'Wild Wings : Sky Animals', en: 'Wild Wings: Sky Animals' },
