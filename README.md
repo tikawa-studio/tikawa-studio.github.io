@@ -12,7 +12,6 @@ npm run check      # types
 npm run check:release   # refuse la mise en ligne s'il reste « À COMPLÉTER »
 npm run brand      # exporte le logo : favicon, icônes, images de partage, photo de profil
 npm run social     # bannières et post des réseaux sociaux (Chrome requis)
-npm run pixel      # redessine la mascotte pixel (Tikawa Games) depuis sa grille
 ```
 
 En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de terminal : `npx astro dev stop` l'arrête.
@@ -23,7 +22,8 @@ En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de termina
 - `src/data/site.ts` : identité de l'éditeur et e-mail de contact des mentions légales. Le statut indique « Immatriculation en cours » : le remplacer par le SIRET une fois reçu, en français et en anglais.
 - `src/assets/games/<jeu>/` : icône, bannière (`feature.png`) et captures. Astro les convertit en AVIF/WebP.
 - `src/styles/tokens.css` : jetons du design system Nuit Torréfiée, en sombre et en clair ; `src/styles/global.css` : composants, qui n'utilisent que ces jetons.
-- `src/assets/brand/mascot.svg` : la mascotte (tasse à moustache), insérée en ligne pour suivre les couleurs du thème (`--m-*`). `mascot-volume.svg` : la même en volume, pour les icônes d'application et les réseaux sociaux. `mascot-pixel.svg` : la version pixel de Tikawa Games, dessinée par `tools/pixel-mascot.mjs`.
+- `src/assets/brand/mascot-gamer.svg` : la mascotte gamer, marque de Tikawa Games. Les autres expressions sont dans `brand/mascotte/`.
+- `src/assets/brand/mascot.svg` : la mascotte (tasse à moustache), insérée en ligne pour suivre les couleurs du thème (`--m-*`). `mascot-volume.svg` : la même en volume, pour les icônes d'application et les réseaux sociaux.
 - `brand/logos/` et `brand/social/` : logos SVG (nom vectorisé) et kit réseaux sociaux. `npm run brand` génère les logos et les photos de profil 1080 px (`photo-de-profil.png`, la mascotte en volume, et celle de Tikawa Games) ; `npm run social` (Chrome requis) génère, avec les styles du site, les bannières Facebook, YouTube, X/Bluesky et LinkedIn et le visuel « Bientôt : Takitik ». `brand/` n'est pas publié.
 - Captures : celles de Takitik sont découpées dans les visuels App Store que le jeu dessine lui-même (`tools/store/screenshots.tscn -- --store=ios` dans le dépôt takitik), celles de Wild Wings dans ses visuels Google Play (cadre blanc retiré).
 

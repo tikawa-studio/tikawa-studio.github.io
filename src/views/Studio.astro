@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
-import PixelMascot from '../components/PixelMascot.astro';
 import { paths, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -33,7 +32,7 @@ const c = {
     numbersTitle: 'Le studio en quelques chiffres',
     numbers: [['4', 'jeux en route'], ['0', 'compte à créer'], ['9', 'langues dans Takitik'], ['100 %', 'fait avec Godot']],
     labelTitle: 'Tikawa Games',
-    label: 'La marque de nos jeux. Son logo reprend la tasse à moustache, en pixel art comme les mondes de Wild Wings et de Fish & Chill.',
+    label: 'La marque de nos jeux. Son logo reprend la tasse à moustache, manette devant elle.',
     cta: 'Voir nos jeux',
   },
   en: {
@@ -62,7 +61,7 @@ const c = {
     numbersTitle: 'The studio in a few numbers',
     numbers: [['4', 'games on the way'], ['0', 'accounts to create'], ['9', 'languages in Takitik'], ['100%', 'made with Godot']],
     labelTitle: 'Tikawa Games',
-    label: 'The label for our games. Its logo is the same moustached cup, in pixel art like the worlds of Wild Wings and Fish & Chill.',
+    label: 'The label for our games. Its logo is the same moustached cup, with a game controller in front of it.',
     cta: 'See our games',
   },
 }[lang];
@@ -104,7 +103,7 @@ const c = {
   <section class="section" aria-labelledby="label-title">
     <div class="wrap">
       <div class="label-card reveal">
-        <PixelMascot />
+        <Mascot variant="gamer" />
         <div>
           <h2 id="label-title">{c.labelTitle}</h2>
           <p>{c.label}</p>
