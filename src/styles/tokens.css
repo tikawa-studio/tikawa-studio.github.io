@@ -102,6 +102,7 @@
 
 /* Couleurs des jeux : les mêmes partout (texte encre dessus : >= 7:1). */
 .game--takitik { --game: #ffc531; }
+.game--kategorik { --game: #e0644c; }
 .game--wild-wings { --game: #7acb5a; }
 .game--fish-and-chill { --game: #4cc3dc; }
 

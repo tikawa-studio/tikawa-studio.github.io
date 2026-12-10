@@ -3,7 +3,6 @@
 // Not indexed, French only.
 import Base from '../../layouts/Base.astro';
 import Mascot from '../../components/Mascot.astro';
-import PixelMascot from '../../components/PixelMascot.astro';
 import Brand from '../../components/Brand.astro';
 import { nuit, themeNames } from '../../data/proposals';
 import type { Theme } from '../../scripts/inline';
@@ -76,18 +75,17 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Le dérivé</p>
-        <h2 id="games-label">Tikawa Games, en pixel art.</h2>
-        <p class="lead">La même tasse, redessinée pixel par pixel sur une grille de 32 × 32, comme les mondes de Wild Wings et de Fish & Chill. Le pixel art rappelle le jeu vidéo et la tasse reste celle du studio. Elle peut signer l’écran de démarrage des jeux et leurs fiches sur les stores.</p>
+        <h2 id="games-label">Tikawa Games, la mascotte gamer.</h2>
+        <p class="lead">La même tasse en volume, l’œil décidé et la manette devant elle. Elle signe les jeux : écrans de démarrage, fiches sur les stores, avatar des réseaux.</p>
       </div>
       <div class="ds-games">
-        <div class="ds-games__mark"><PixelMascot label="La mascotte Tikawa Games" /></div>
+        <div class="ds-games__mark"><Mascot variant="gamer" label="La mascotte Tikawa Games" /></div>
         <div class="ds-games__lockups">
           <Brand kind="games" size="lg" />
           <Brand kind="studio" size="lg" />
-          <div class="ds-sizes ds-sizes--pixel">
-            {[32, 64, 96].map((s) => <figure><div class:list={['ds-size', `ds-size--${s}`]}><PixelMascot /></div><figcaption>{s} px</figcaption></figure>)}
+          <div class="ds-sizes">
+            {[32, 64, 96].map((s) => <figure><div class:list={['ds-size', `ds-size--${s}`]}><Mascot variant="gamer-cup" /></div><figcaption>{s} px</figcaption></figure>)}
           </div>
-          <p class="muted">Pour rester nette, la version pixel s’affiche à un multiple de 32 px, sans lissage (dans Godot : filtre « Nearest »).</p>
         </div>
       </div>
     </div>
@@ -149,7 +147,7 @@ const sizes = [16, 24, 32, 48, 64, 96, 160];
         <li><h3>Accessibilité AA</h3><p>Texte à 4,5:1 au moins dans les deux modes, cibles tactiles de 48 px, focus toujours visible, animations coupées si le système le demande.</p></li>
         <li><h3>Jetons, jamais de couleur en dur</h3><p>Le mode sombre est un jeu de jetons, le mode clair un second jeu qui ne change que les couleurs (<code>src/styles/tokens.css</code>). Changer de mode ne touche pas au code des pages.</p></li>
         <li><h3>Polices auto-hébergées</h3><p>Aucune requête vers un autre site : pas de Google Fonts, pas de traceur.</p></li>
-        <li><h3>Une couleur par jeu</h3><p>Soleil pour Takitik, vert pour Wild Wings, lagon pour Fish & Chill.</p></li>
+        <li><h3>Une couleur par jeu</h3><p>Soleil pour Takitik, brique pour Kategorik, vert pour Wild Wings, lagon pour Fish & Chill.</p></li>
         <li><h3>Mouvement avec retenue</h3><p>Apparitions au défilement, mascotte qui cligne des yeux, bandeau qui défile : tout s’arrête avec « réduire les animations ».</p></li>
       </ul>
     </div>

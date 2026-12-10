@@ -12,7 +12,6 @@ npm run check      # types
 npm run check:release   # refuse la mise en ligne s'il reste « À COMPLÉTER »
 npm run brand      # exporte le logo : favicon, icônes, images de partage, photo de profil
 npm run social     # bannières et post des réseaux sociaux (Chrome requis)
-npm run pixel      # redessine la mascotte pixel (Tikawa Games) depuis sa grille
 ```
 
 En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de terminal : `npx astro dev stop` l'arrête.
@@ -23,7 +22,8 @@ En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de termina
 - `src/data/site.ts` : identité de l'éditeur et e-mail de contact des mentions légales. Le statut indique « Immatriculation en cours » : le remplacer par le SIRET une fois reçu, en français et en anglais.
 - `src/assets/games/<jeu>/` : icône, bannière (`feature.png`) et captures. Astro les convertit en AVIF/WebP.
 - `src/styles/tokens.css` : jetons du design system Nuit Torréfiée, en sombre et en clair ; `src/styles/global.css` : composants, qui n'utilisent que ces jetons.
-- `src/assets/brand/mascot.svg` : la mascotte (tasse à moustache), insérée en ligne pour suivre les couleurs du thème (`--m-*`). `mascot-volume.svg` : la même en volume, pour les icônes d'application et les réseaux sociaux. `mascot-pixel.svg` : la version pixel de Tikawa Games, dessinée par `tools/pixel-mascot.mjs`.
+- `src/assets/brand/mascot-gamer.svg` : la mascotte gamer, marque de Tikawa Games. Les autres expressions sont dans `brand/mascotte/`.
+- `src/assets/brand/mascot.svg` : la mascotte (tasse à moustache), insérée en ligne pour suivre les couleurs du thème (`--m-*`). `mascot-volume.svg` : la même en volume, pour les icônes d'application et les réseaux sociaux.
 - `brand/logos/` et `brand/social/` : logos SVG (nom vectorisé) et kit réseaux sociaux. `npm run brand` génère les logos et les photos de profil 1080 px (`photo-de-profil.png`, la mascotte en volume, et celle de Tikawa Games) ; `npm run social` (Chrome requis) génère, avec les styles du site, les bannières Facebook, YouTube, X/Bluesky et LinkedIn et le visuel « Bientôt : Takitik ». `brand/` n'est pas publié.
 - Captures : celles de Takitik sont découpées dans les visuels App Store que le jeu dessine lui-même (`tools/store/screenshots.tscn -- --store=ios` dans le dépôt takitik), celles de Wild Wings dans ses visuels Google Play (cadre blanc retiré).
 
@@ -37,6 +37,14 @@ Le site suit le réglage de l'appareil ; le bouton lune/soleil de l'en-tête cha
 - La page `/design-system/` (non indexée) montre le logo, la palette et les règles dans les deux modes. Ses valeurs sont dans `src/data/proposals.ts` ; les recopier si un jeton change.
 - `npm run brand` et `npm run social` exportent les logos, l'image de partage et les bannières dans ce thème.
 
+## Réseaux, presse, liens courts et mesure
+
+- `src/data/site.ts` : les comptes du studio (`null` tant qu'un compte n'est pas ouvert), affichés en pied de page, sur Contact, sur Presse et dans les données structurées.
+- `src/data/howto.ts` : les pages « Comment jouer », écrites d'après l'écran des règles de chaque jeu.
+- `/presse/` et `/en/press/` : fiche du studio, jeux, logos de `brand/logos/` et captures.
+- `/go/flyer/`, `/go/instagram/`, etc. : liens courts qui renvoient à la fiche de Takitik. Ne pas les retirer : des QR codes imprimés pointeront dessus.
+- `src/data/analytics.mjs` : jeton public Cloudflare Web Analytics (sans cookie). `null` par défaut : rien n'est chargé. Avec un jeton, la politique de sécurité, le pied de page et la page Confidentialité suivent tout seuls.
+
 ## Mise en ligne
 
 1. Créer le dépôt GitHub et pousser `main`.
@@ -44,4 +52,4 @@ Le site suit le réglage de l'appareil ; le bouton lune/soleil de l'en-tête cha
 3. Chez le registraire du domaine : enregistrements A vers `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (et AAAA `2606:50c0:8000::153` à `8003::153`), CNAME `www` vers `<compte>.github.io`.
 4. Settings > Pages : domaine `tikawa-studio.fr`, puis « Enforce HTTPS ».
 
-Le site ne pose ni cookie ni traceur et ne charge rien d'un autre domaine (polices auto-hébergées, CSP en balise meta).
+Le site ne pose aucun cookie et ne charge rien d'un autre domaine tant que le jeton de mesure est `null` (polices auto-hébergées, CSP en balise meta).

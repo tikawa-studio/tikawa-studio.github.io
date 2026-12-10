@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { howToPath, gamePath, paths, ui, type Lang } from '../i18n/ui';
+import type { Game } from '../data/games';
+import { howTos } from '../data/howto';
+
+interface Props { lang: Lang; game: Game; }
+const { lang, game: g } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const h = howTos[g.slug]![lang];
+const title = `${t.howTo} ${g.name}`;
+---
+<Base lang={lang} title={title} description={h.description} altHref={howToPath(other, g.slug)} current="games">
+  <div class="wrap">
+    <header class="page-head">
+      <nav class="crumbs" aria-label={t.breadcrumb}>
+        <ol>
+          <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
+          <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lead">{h.intro}</p>
+    </header>
+    <div class="doc">
+      {h.sections.map((s) => (<><h2>{s.title}</h2><ul>{s.items.map((i) => <li>{i}</li>)}</ul></>))}
+      <p><a class="btn btn-primary" href={gamePath(lang, g.slug)}>{t.seeGame} {g.name}<span aria-hidden="true"> →</span></a></p>
+    </div>
+  </div>
+</Base>

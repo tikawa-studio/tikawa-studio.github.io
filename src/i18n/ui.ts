@@ -9,10 +9,12 @@ export const paths = {
   contact: { fr: '/contact/', en: '/en/contact/' },
   legal: { fr: '/mentions-legales/', en: '/en/legal-notice/' },
   privacy: { fr: '/confidentialite/', en: '/en/privacy/' },
+  press: { fr: '/presse/', en: '/en/press/' },
 } as const;
 export type PageKey = keyof typeof paths;
 
 export const gamePath = (lang: Lang, slug: string) => `${paths.games[lang]}${slug}/`;
+export const howToPath = (lang: Lang, slug: string) => `${gamePath(lang, slug)}${lang === 'fr' ? 'comment-jouer' : 'how-to-play'}/`;
 
 export const ui = {
   fr: {
@@ -27,6 +29,10 @@ export const ui = {
     footerNav: 'Liens utiles',
     legal: 'Mentions légales',
     privacy: 'Confidentialité',
+    press: 'Presse',
+    follow: 'Suivez-nous',
+    noCookie: 'Ce site ne pose aucun cookie. Les visites sont comptées sans cookie.',
+    howTo: 'Comment jouer à',
     homeLink: 'Accueil de Tikawa Studio',
     soon: 'Bientôt',
     soonOn: 'Bientôt sur',
@@ -47,6 +53,10 @@ export const ui = {
     footerNav: 'Useful links',
     legal: 'Legal notice',
     privacy: 'Privacy',
+    press: 'Press',
+    follow: 'Follow us',
+    noCookie: 'This site sets no cookies. Visits are counted without cookies.',
+    howTo: 'How to play',
     homeLink: 'Tikawa Studio home',
     soon: 'Coming soon',
     soonOn: 'Coming soon to',

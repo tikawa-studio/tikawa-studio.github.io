@@ -20,4 +20,14 @@ export const site = {
   },
 };
 
+/** The studio's accounts. null: not open yet, nothing is shown. */
+const accounts: { name: string; url: string | null }[] = [
+  { name: 'Facebook', url: 'https://www.facebook.com/tikawastudio' },
+  { name: 'Instagram', url: 'https://www.instagram.com/tikawastudio/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@tikawastudio' },
+  { name: 'TikTok', url: null },
+  { name: 'X', url: null },
+];
+export const socials = accounts.filter((a): a is { name: string; url: string } => a.url !== null);
+
 export const hasEmail = site.contactEmail.includes('@');

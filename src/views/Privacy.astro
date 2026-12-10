@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { paths, gamePath, type Lang } from '../i18n/ui';
 import { games } from '../data/games';
+import { analyticsToken } from '../data/analytics.mjs';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
@@ -29,6 +30,28 @@ const c = {
     gamesTitle: 'What about the games?', gamesText: 'Each game has its own privacy policy, linked from its page:', gh: 'GitHub privacy statement',
   },
 }[lang];
+
+// With the audience measure on, the page says what it counts.
+if (analyticsToken) {
+  const m = {
+    fr: {
+      description: 'Le site tikawa-studio.fr ne pose aucun cookie. Les visites sont comptées avec Cloudflare Web Analytics, sans cookie.',
+      block: ['Ce que le site collecte', [
+        'Le site compte ses visites avec Cloudflare Web Analytics : les pages vues, le pays, le navigateur, le type d’appareil et le site d’où vous venez. Cloudflare reçoit ces informations, avec votre adresse IP comme tout serveur. Selon Cloudflare, cet outil n’utilise ni cookie ni empreinte du navigateur.',
+        'Il n’y a ni publicité ni cookie. Les polices et les images sont hébergées ici.',
+      ]],
+    },
+    en: {
+      description: 'tikawa-studio.fr sets no cookies. Visits are counted with Cloudflare Web Analytics, without cookies.',
+      block: ['What the site collects', [
+        'The site counts its visits with Cloudflare Web Analytics: pages viewed, country, browser, device type and the site you came from. Cloudflare receives this information, with your IP address like any server. According to Cloudflare, the tool uses no cookies and no browser fingerprint.',
+        'There are no ads and no cookies. Fonts and pictures are hosted here.',
+      ]],
+    },
+  }[lang];
+  c.description = m.description;
+  c.blocks[0] = m.block as (typeof c.blocks)[number];
+}
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.privacy[other]}>
   <div class="wrap">

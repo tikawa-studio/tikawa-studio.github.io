@@ -42,7 +42,7 @@ function text(f, str, size, x, y, spacing = 0) {
 
 const C = { ink: '#22140E', cream: '#FFF4E4', night: '#0E0A09' };
 const mascot = read('src/assets/brand/mascot.svg').replace(/<title>.*?<\/title>\s*/s, '');
-const pixel = read('src/assets/brand/mascot-pixel.svg').replace(/<title>.*?<\/title>\s*/s, '');
+const gamer = read('src/assets/brand/mascot-gamer.svg').replace(/<title>.*?<\/title>\s*/s, '');
 const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const cupOnly = (svg) => svg.replace(/<path class="m-steam"[^>]*\/>\s*/, '').replace(/<g class="m-shine"[^>]*>.*?<\/g>\s*/s, '');
 /** The mascot placed in a box (x, y, size) on a 256 grid. */
@@ -82,19 +82,17 @@ function share(tagline, file) {
 await share('Petits jeux, grands moments.', 'public/og-default.png');
 await share('Small games, big moments.', 'public/og-default-en.png');
 
-// 3. Logos (brand/logos): mascot, cup, pixel, and the two lockups with the name in outlines
+// 3. Logos (brand/logos): mascot, cup, gamer, and the two lockups with the name in outlines
 out('brand/logos/tikawa-mascotte.svg', mascot);
 out('brand/logos/tikawa-tasse.svg', cupOnly(mascot).replace('viewBox="0 0 256 256"', 'viewBox="28 46 226 226"'));
-out('brand/logos/tikawa-games-pixel.svg', pixel);
+out('brand/logos/tikawa-games-mascotte.svg', gamer);
 function lockup(kind, dark) {
   const ink = dark ? C.cream : C.ink;
   const name = text(display, 'tikawa', 150, 300, 170, -0.045);
   const tag = text(body, kind === 'games' ? 'GAMES' : 'STUDIO', 30, 306, 228, 0.32);
   const W = Math.ceil(300 + Math.max(name.width, tag.width) + 40);
-  const mark = kind === 'games'
-    ? `<g transform="translate(20 10) scale(8.6)">${inner(pixel).replace(/fill="#22140E"/, `fill="${ink}"`)}</g>`
-    : place(inner(dark ? onDark(mascot) : mascot), 10, 0, 256);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 270"${kind === 'games' ? ' shape-rendering="crispEdges"' : ''} role="img" aria-label="Tikawa ${kind === 'games' ? 'Games' : 'Studio'}">${mark}<path d="${name.d}" fill="${ink}"/><path d="${tag.d}" fill="${ink}" fill-opacity=".65"/></svg>`;
+  const mark = place(inner(kind === 'games' ? gamer : dark ? onDark(mascot) : mascot), 10, 0, 256);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 270" role="img" aria-label="Tikawa ${kind === 'games' ? 'Games' : 'Studio'}">${mark}<path d="${name.d}" fill="${ink}"/><path d="${tag.d}" fill="${ink}" fill-opacity=".65"/></svg>`;
 }
 for (const kind of ['studio', 'games']) {
   out(`brand/logos/tikawa-${kind}-nuit.svg`, lockup(kind, false));
@@ -104,4 +102,4 @@ for (const kind of ['studio', 'games']) {
 // 4. Social kit (brand/social): profile photos (crop to a circle by the networks).
 // Banners and posts: tools/social-export.mjs (npm run social).
 await png(appIcon, 'brand/social/photo-de-profil.png', 1080);
-await png(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="${C.ink}"/><g transform="translate(160 150) scale(25)" shape-rendering="crispEdges">${inner(pixel).replace(/fill="#22140E"/, `fill="${C.cream}"`)}</g></svg>`, 'brand/social/avatar-tikawa-games.png', 1080);
+await png(appIcon.replace(volume.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''), inner(gamer)), 'brand/social/avatar-tikawa-games.png', 1080);

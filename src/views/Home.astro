@@ -5,7 +5,7 @@ import Mascot from '../components/Mascot.astro';
 import Device from '../components/Device.astro';
 import { games, icon, shot, findGame } from '../data/games';
 import { paths, gamePath, type Lang } from '../i18n/ui';
-import { site } from '../data/site';
+import { site, socials } from '../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
@@ -13,17 +13,17 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
   fr: {
     title: 'Tikawa Studio',
-    description: 'Tikawa Studio, studio français indépendant, fait des jeux mobiles faciles à lire et à partager en famille : Takitik, Wild Wings et Fish & Chill.',
+    description: 'Tikawa Studio, studio français indépendant, fait des jeux mobiles faciles à lire et à partager en famille : Takitik, Kategorik, Wild Wings et Fish & Chill.',
     eyebrow: 'Studio indépendant de jeux mobiles',
     h1: ['Petits jeux,', 'grands moments.'],
     lead: 'Chez Tikawa, on fait des jeux mobiles qui démarrent en une seconde et se lisent sans chercher ses lunettes, pour jouer en famille. Sur Android, iPhone et iPad.',
     ctaGames: 'Découvrir nos jeux', ctaStory: 'Notre histoire',
     proof: ['Pas de compte à créer', 'Jouable hors ligne', 'Pensé pour toute la famille'],
-    sticker1: '3 jeux en route', sticker2: 'Un café, une partie !',
+    sticker1: '4 jeux en route', sticker2: 'Un café, une partie !',
     marquee: ['Gros caractères', 'Pas de compte à créer', 'Hors ligne', 'Pour toute la famille', 'Moteur libre Godot', 'Android · iPhone · iPad', 'Un café, une partie !'],
-    gamesEyebrow: 'Les jeux', gamesTitle: 'Un plateau, un cochon volant et un ponton.',
-    gamesLead: 'Takitik réunit la famille autour d’un jeu de pions en équipe, Wild Wings vous fait libérer des animaux en cage d’un seul doigt, et Fish & Chill vous installe au bout d’un ponton, canne en main. Les trois démarrent sans compte et se lisent sans effort.',
-    see: 'Découvrir', reelTitle: 'Les jeux en images', reelLead: 'Les écrans de Takitik, Wild Wings et Fish & Chill, tels qu’ils s’affichent sur un téléphone ou une tablette.',
+    gamesEyebrow: 'Les jeux', gamesTitle: 'Un plateau, des cartes, un cochon volant et un ponton.',
+    gamesLead: 'Takitik réunit la famille autour d’un jeu de pions en équipe, Kategorik vous fait ranger des mots et des images par catégories, Wild Wings vous fait libérer des animaux en cage d’un seul doigt, et Fish & Chill vous installe au bout d’un ponton, canne en main. Les quatre démarrent sans compte et se lisent sans effort.',
+    see: 'Découvrir', reelTitle: 'Les jeux en images', reelLead: 'Les écrans de Takitik, Kategorik, Wild Wings et Fish & Chill, tels qu’ils s’affichent sur un téléphone ou une tablette.',
     reelHint: 'Faites défiler sur le côté pour voir les captures.',
     storyEyebrow: 'Notre histoire', storyTitle: 'Des jeux pour toute la famille, grands-parents compris.',
     story: [
@@ -46,17 +46,17 @@ const c = {
   },
   en: {
     title: 'Tikawa Studio',
-    description: 'Tikawa Studio, an independent French studio, makes mobile games that are easy to read and to share with family: Takitik, Wild Wings and Fish & Chill.',
+    description: 'Tikawa Studio, an independent French studio, makes mobile games that are easy to read and to share with family: Takitik, Kategorik, Wild Wings and Fish & Chill.',
     eyebrow: 'Independent mobile game studio',
     h1: ['Small games,', 'big moments.'],
     lead: 'At Tikawa, we make mobile games that start in a second and read without reaching for your glasses, so the whole family can play. On Android, iPhone and iPad.',
     ctaGames: 'Discover our games', ctaStory: 'Our story',
     proof: ['No account to create', 'Plays offline', 'Made for the whole family'],
-    sticker1: '3 games on the way', sticker2: 'One coffee, one game!',
+    sticker1: '4 games on the way', sticker2: 'One coffee, one game!',
     marquee: ['Large print', 'No account to create', 'Offline', 'For the whole family', 'Open-source Godot engine', 'Android · iPhone · iPad', 'One coffee, one game!'],
-    gamesEyebrow: 'The games', gamesTitle: 'A board, a flying pig and a jetty.',
-    gamesLead: 'Takitik brings the family together around a team game of pawns, Wild Wings has you free caged animals with one finger, and Fish & Chill sits you at the end of a jetty, rod in hand. All three start without an account and read without effort.',
-    see: 'Discover', reelTitle: 'The games in pictures', reelLead: 'Screens from Takitik, Wild Wings and Fish & Chill, as they appear on a phone or tablet.',
+    gamesEyebrow: 'The games', gamesTitle: 'A board, some cards, a flying pig and a jetty.',
+    gamesLead: 'Takitik brings the family together around a team game of pawns, Kategorik has you sort words and pictures into categories, Wild Wings has you free caged animals with one finger, and Fish & Chill sits you at the end of a jetty, rod in hand. All four start without an account and read without effort.',
+    see: 'Discover', reelTitle: 'The games in pictures', reelLead: 'Screens from Takitik, Kategorik, Wild Wings and Fish & Chill, as they appear on a phone or tablet.',
     reelHint: 'Scroll sideways to see the screenshots.',
     storyEyebrow: 'Our story', storyTitle: 'Games for the whole family, grandparents included.',
     story: [
@@ -103,6 +103,7 @@ const icons = [
 const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url,
   logo: new URL('/apple-touch-icon.png', site.url).href,
+  sameAs: socials.map((a) => a.url),
 };
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.home[other]} jsonLd={[org]}>

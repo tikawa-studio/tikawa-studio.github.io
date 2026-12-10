@@ -162,7 +162,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
   font-family: var(--font-body); font-weight: 700; font-size: 0.34em; letter-spacing: 0.32em;
   text-transform: uppercase; color: var(--muted); margin-top: 0.42em; padding-left: 0.12em;
 }
-.lockup--games .lockup__mark { height: 2.2em; image-rendering: pixelated; }
+.lockup--games .lockup__mark { height: 2.4em; }
 .lockup--games .lockup__name { text-transform: lowercase; }
 
 /* Mascotte (src/assets/brand/mascot.svg) : couleurs par jetons */
@@ -178,7 +178,6 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .mascot--cup .m-steam, .mascot--cup .m-shine { display: none; }
 [data-theme='light'] .mascot .m-vapor { stroke: #9a4a2e; }
 [data-theme='light'] .mascot .m-glow { display: none; }
-.pixel-mascot .p-line { fill: var(--ink); }
 .mascot.is-animated .m-steam { transform-box: fill-box; transform-origin: 50% 100%; animation: steam 3.2s var(--ease) infinite; }
 .mascot.is-animated .m-eye ellipse { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .mascot.is-animated .m-shine { animation: shine 5s infinite; }
@@ -454,8 +453,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .numbers strong { display: block; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-hero); line-height: 0.9; letter-spacing: var(--display-tracking); color: var(--primary-text); }
 .numbers span { color: var(--muted); font-weight: 600; }
 .label-card { display: grid; grid-template-columns: auto 1fr; gap: var(--space-6); align-items: center; padding: clamp(var(--space-5), 4vw, var(--space-7)); border-radius: var(--radius-lg); background: var(--inverse-bg); color: var(--inverse-ink); }
-.label-card .pixel-mascot { width: clamp(96px, 14vw, 160px); image-rendering: pixelated; }
-.label-card .pixel-mascot .p-line { fill: currentColor; }
+.label-card .mascot { width: clamp(96px, 14vw, 160px); }
 .label-card p { opacity: 0.85; margin: var(--space-3) 0 0; font-size: var(--text-lg); }
 :root .label-card { background: var(--surface); color: var(--ink); border: 1px solid var(--border-c); }
 @media (max-width: 600px) { .label-card { grid-template-columns: 1fr; } }
@@ -494,3 +492,12 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
   .reveal { animation: none; }
   @view-transition { navigation: none; }
 }
+
+/* Comptes réseaux sociaux et dossier de presse */
+.socials { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; margin: var(--space-3) 0 0; padding: 0; font-weight: 700; }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; }
+.panel h3 a { color: inherit; }
+.doc .socials, .doc .press-logos { padding-left: 0; }
+.press-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--space-4); list-style: none; margin: 0 0 var(--space-4); padding: 0; font-size: var(--text-sm); }
+.press-logo { display: grid; place-items: center; height: 120px; margin-bottom: var(--space-2); padding: var(--space-4); background: var(--bg); border: var(--border-w) solid var(--border-c); border-radius: var(--radius-sm); }
+.press-logo img { max-height: 88px; }

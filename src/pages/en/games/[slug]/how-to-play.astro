@@ -1,0 +1,8 @@
+---
+import View from '../../../../views/HowTo.astro';
+import { games } from '../../../../data/games';
+import { howTos } from '../../../../data/howto';
+export function getStaticPaths() { return games.filter((g) => howTos[g.slug]).map((game) => ({ params: { slug: game.slug }, props: { game } })); }
+const { game } = Astro.props;
+---
+<View lang="en" game={game} />

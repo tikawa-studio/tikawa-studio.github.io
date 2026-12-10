@@ -1,0 +1,27 @@
+---
+// Short links for bios and printed QR codes (/go/flyer/ …): they only differ by their path, which
+// the audience measure counts, and all send to the game page. Keep them: printed codes point here.
+import Analytics from '../../components/Analytics.astro';
+import { analyticsToken } from '../../data/analytics.mjs';
+import { gamePath } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return ['flyer', 'facebook', 'instagram', 'youtube', 'tiktok', 'x'].map((source) => ({ params: { source } }));
+}
+const target = gamePath('fr', 'takitik');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!-- One second when a visit has to be counted first. -->
+    <meta http-equiv="refresh" content={`${analyticsToken ? 1 : 0}; url=${target}`} />
+    <title>Takitik · Tikawa Studio</title>
+    <Analytics />
+  </head>
+  <body>
+    <p><a href={target}>Continuer vers Takitik</a></p>
+  </body>
+</html>

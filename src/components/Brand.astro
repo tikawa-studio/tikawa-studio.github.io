@@ -1,12 +1,11 @@
 ---
 // Mascot + name, as in the header and footer. kind="games" gives the Tikawa Games label.
 import Mascot from './Mascot.astro';
-import PixelMascot from './PixelMascot.astro';
 
 interface Props { kind?: 'studio' | 'games'; size?: 'sm' | 'lg'; class?: string; }
 const { kind = 'studio', size = 'sm', class: cls = '' } = Astro.props;
 ---
 <span class:list={['lockup', `lockup--${kind}`, `lockup--${size}`, cls]}>
-  {kind === 'games' ? <PixelMascot class="lockup__mark" /> : <Mascot variant="cup" class="lockup__mark" />}
+  {kind === 'games' ? <Mascot variant="gamer-cup" class="lockup__mark" /> : <Mascot variant="cup" class="lockup__mark" />}
   <span class="lockup__name">tikawa<span class="lockup__tag">{kind === 'games' ? 'games' : 'studio'}</span></span>
 </span>

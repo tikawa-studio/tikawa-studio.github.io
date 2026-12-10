@@ -9,8 +9,7 @@
     "check": "astro check",
     "check:release": "node tools/check-release.mjs",
     "brand": "node tools/brand-export.mjs",
-    "social": "node tools/social-export.mjs",
-    "pixel": "node tools/pixel-mascot.mjs"
+    "social": "node tools/social-export.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
