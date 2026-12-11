@@ -145,13 +145,14 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
   .nav-link { padding: 0 0.4rem; font-size: 0.9rem; }
   .site-nav { gap: 2px; }
   .site-header .wrap { gap: 6px; }
-  .site-header .lockup__mark { height: 2.1em; }
+  .site-header .lockup__mark { height: 3em; margin-top: -0.9em; }
   .lang-link, .theme-toggle { min-width: 40px; width: 40px; min-height: 40px; height: 40px; padding: 0; }
 }
 
 /* Logo : mascotte + nom */
 .lockup { display: inline-flex; align-items: center; gap: 0.55em; }
-.lockup__mark { width: auto; height: 2.4em; flex: none; }
+/* The mark is taller than the name for the steam; the negative margin keeps the lockup's height. */
+.lockup__mark { width: auto; height: 3.4em; margin-top: -1em; flex: none; }
 .lockup--sm { font-size: 1rem; }
 .lockup--lg { font-size: clamp(1.6rem, 1rem + 2.5vw, 2.6rem); }
 .lockup__name {
@@ -162,10 +163,11 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
   font-family: var(--font-body); font-weight: 700; font-size: 0.34em; letter-spacing: 0.32em;
   text-transform: uppercase; color: var(--muted); margin-top: 0.42em; padding-left: 0.12em;
 }
-.lockup--games .lockup__mark { height: 2.4em; }
 .lockup--games .lockup__name { text-transform: lowercase; }
 
 /* Mascotte (src/assets/brand/mascot.svg) : couleurs par jetons */
+/* The steam's glow overflows the drawing's box. */
+.mascot { overflow: visible; }
 .mascot .m-line { stroke: var(--m-line); }
 .mascot .m-line-s { stroke: var(--m-line); }
 .mascot .m-cup { fill: var(--m-cup); }
@@ -202,6 +204,8 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .stage .phone--b { right: 8%; top: 4%; transform: rotate(7deg); z-index: 2; }
 .stage .tablet { position: absolute; left: 14%; right: 14%; bottom: 6%; z-index: 3; transform: rotate(-2deg); }
 .stage .mascot { position: absolute; width: 34%; right: -2%; bottom: -4%; z-index: 4; filter: drop-shadow(0 14px 20px rgb(0 0 0 / 0.18)); }
+/* Wide screens: right of the screens, so the steam stands on the dark background. */
+@media (min-width: 900px) { .stage .mascot { width: 38%; right: -14%; } }
 .sticker {
   position: absolute; z-index: 5; padding: 0.45rem 0.9rem; border-radius: 999px;
   font-weight: 800; font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1rem); white-space: nowrap;

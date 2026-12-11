@@ -1,6 +1,6 @@
 ---
 // The Tikawa mascot, in volume, drawn inline (colours are in the drawing, not the --m-* tokens).
-// full: with steam and shine; cup: the cup alone, cropped tight (header, small sizes).
+// full: with steam and shine; cup: cup and steam, cropped tight (header, small sizes).
 // gamer: the Tikawa Games mark, controller in front; gamer-cup is its tight crop.
 import volume from '../assets/brand/mascot-volume.svg?raw';
 import gamer from '../assets/brand/mascot-gamer.svg?raw';
@@ -19,7 +19,8 @@ let svg = (variant.startsWith('gamer') ? gamer : volume)
   .replace(/<title>.*?<\/title>\s*/s, '')
   .replace(/\s(role|aria-label)="[^"]*"/g, '')
   .replace('<svg ', `<svg class="${classes}" ${a11y} `);
-if (variant === 'gamer-cup') svg = svg.replace('viewBox="0 0 256 256"', 'viewBox="28 64 224 190"');
-if (variant === 'cup') svg = svg.replace('viewBox="0 0 256 256"', 'viewBox="30 64 222 178"');
+// Both tight crops keep head room for the steam.
+if (variant === 'gamer-cup') svg = svg.replace('viewBox="0 0 256 256"', 'viewBox="28 -14 224 268"');
+if (variant === 'cup') svg = svg.replace('viewBox="0 0 256 256"', 'viewBox="30 -14 222 256"');
 ---
 <Fragment set:html={svg} />

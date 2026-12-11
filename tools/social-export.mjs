@@ -41,7 +41,6 @@ const hero = ({ left, size, zoom, gap = 16, eyebrow = true }) => `<div class="ro
 const sides = [['wild-wings/fr/4_lava.jpg', 40, 262, -10], ['takitik/fr/4_tour.png', 150, 276, 6], ['takitik/fr/5_won.png', 1030, 264, -7], ['wild-wings/fr/1_rescue.jpg', 1140, 274, 9]]
   .map(([p, x, y, r]) => `<div class="side" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><div class="phone">${img(p)}</div></div>`).join('');
 
-// The footer's crop leaves the steam out.
 const post = `<div class="post">
   <p class="eyebrow">Bientôt</p>
   <h1><span class="hl">Takitik</span></h1>
@@ -51,7 +50,7 @@ const post = `<div class="post">
     <div class="phone p2">${img('takitik/fr/5_won.png')}</div>
     <span class="sticker sticker--2">Faites équipe !</span></div>
   <ul class="chips"><li class="chip">✓ Jusqu’à 6 joueurs</li><li class="chip">✓ Hors ligne</li><li class="chip">✓ Gratuit</li></ul>
-  <div class="foot"><span class="lockup lockup--sm">${volume('mascot lockup__mark', '30 64 222 178')}<span class="lockup__name">tikawa<span class="lockup__tag">studio</span></span></span><span class="muted">Google Play · App Store</span></div>
+  <div class="foot"><span class="lockup lockup--sm">${volume('mascot lockup__mark', '30 -14 222 256')}<span class="lockup__name">tikawa<span class="lockup__tag">studio</span></span></span><span class="muted">Google Play · App Store</span></div>
 </div>`;
 
 const layout = `
@@ -63,6 +62,8 @@ const layout = `
   .row .eyebrow { margin-bottom: 8px; }
   .row .eyebrow::before { width: .7em; height: .7em; }
   .stage { width: 480px; flex: none; margin: 0; }
+  /* Same placement as the site's wide screens, whatever the banner's width. */
+  .stage .mascot { right: -14%; width: 38%; }
   .sticker { font-size: 17px; }
   .side { position: absolute; width: 84px; opacity: .55; }
   .post { height: 100%; padding: 36px 32px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
