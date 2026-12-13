@@ -202,6 +202,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .stage .phone { position: absolute; width: 36%; }
 .stage .phone--a { left: 6%; top: 12%; transform: rotate(-9deg); z-index: 1; }
 .stage .phone--b { right: 8%; top: 4%; transform: rotate(7deg); z-index: 2; }
+.stage .phone--c { left: 30%; top: 10%; width: 40%; z-index: 3; transform: rotate(-2deg); }
 .stage .tablet { position: absolute; left: 14%; right: 14%; bottom: 6%; z-index: 3; transform: rotate(-2deg); }
 .stage .mascot { position: absolute; width: 34%; right: -2%; bottom: -4%; z-index: 4; filter: drop-shadow(0 14px 20px rgb(0 0 0 / 0.18)); }
 /* Wide screens: right of the screens, so the steam stands on the dark background. */
@@ -318,6 +319,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .bento p { margin: 0; color: var(--muted); }
 .bento__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, currentColor 10%, transparent); }
 .bento__icon svg { width: 26px; height: 26px; }
+.bento--three > li:nth-child(n) { grid-column: span 2; }
 @media (max-width: 860px) { .bento > li, .bento > li:nth-child(n) { grid-column: span 6; } }
 @media (min-width: 600px) and (max-width: 860px) { .bento > li:nth-child(n + 3) { grid-column: span 3; } .bento > li:last-child { grid-column: span 6; } }
 
