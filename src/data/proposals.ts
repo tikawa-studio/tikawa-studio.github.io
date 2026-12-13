@@ -36,5 +36,5 @@ export const nuit = {
     },
   } satisfies Record<Theme, { mood: string; palette: Swatch[] }>,
   traits: ['Dégradés et lueurs autour des éléments actifs', 'Bordures fines translucides', 'Titres larges et géométriques', 'Grain discret sur le héros'],
-  forWhom: 'Le plus « jeu vidéo », qui valorise les captures. Son mode clair reste accueillant pour un public senior.',
+  forWhom: 'Le plus « jeu vidéo », qui valorise les captures. Son mode clair reste accueillant pour tous.',
 };

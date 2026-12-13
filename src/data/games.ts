@@ -75,50 +75,46 @@ export const games: Game[] = [
     storeTitle: { fr: 'Takitik : pions et cartes', en: 'Takitik: Pawns & Cards' },
     kicker: { fr: 'Jeu de société en équipe', en: 'Team board game' },
     tagline: { fr: 'Pions et cartes en équipe', en: 'Pawns and cards in teams' },
-    pitch: {
-      fr: 'Le jeu de pions et de cartes des soirées en famille, en gros caractères sur un téléphone. On joue contre l’ordinateur, à plusieurs sur le même écran, ou chacun sur son téléphone par le Wi-Fi de la maison.',
-      en: 'The pawns-and-cards game of family evenings, in large print on a phone. Play against the computer, with several players on one screen, or each on their own phone over the home Wi-Fi.',
-    },
+    pitch: { fr: 'Le jeu de pions et de cartes des soirées en famille, sur votre téléphone. Jouez contre l’ordinateur, à plusieurs sur le même écran, ou chacun sur le sien par le Wi-Fi de la maison.', en: 'The pawns-and-cards game of family evenings, on your phone. Play against the computer, together on one screen, or each on your own phone over the home Wi-Fi.' },
     stats: [
       { value: '6', label: { fr: 'joueurs au plus', en: 'players at most' } },
       { value: '4', label: { fr: 'variantes de règles', en: 'rule variants' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: {
-      fr: 'Le jeu de pions en équipe, en gros caractères, à jouer en famille.',
-      en: 'The team game of pawns and cards, in large print, to play with family.',
-    },
+    short: { fr: 'Le jeu de pions et de cartes en équipe, pour une soirée tranquille ou un dimanche en famille.', en: 'The team game of pawns and cards, for a quiet evening or a Sunday with family.' },
     intro: {
       fr: [
-        "Takitik, c'est le jeu de pions et de cartes en bois des soirées en famille, de la famille des petits chevaux. Deux équipes de deux s'affrontent autour du plateau : chacun pose une carte pour avancer ses pions.",
-        "Le but est de rentrer à la maison les huit pions de son équipe, en s'aidant de son partenaire.",
+        'Takitik est un jeu de pions et de cartes en équipe, de la famille des petits chevaux, comme le plateau en bois qu’on sort le soir. À quatre, vous jouez à deux contre deux : à votre tour, vous posez une carte et avancez un pion.',
+        'Vous gagnez quand les huit pions de votre équipe sont rentrés. Votre partenaire vous aide, et vous l’aidez.',
+        'Après des dizaines de parties en famille, j’ai voulu que mes beaux-parents puissent jouer sans attendre des invités. Ce sont mes premiers testeurs.',
       ],
       en: [
-        'Takitik is the wooden pawns-and-cards game of family evenings, a cousin of the classic race-home board games. Two teams of two face off around the board: on your turn, you play a card to move your pawns.',
-        'The goal is to bring all eight pawns of your team home, with the help of your partner.',
+        'Takitik is a team game of pawns and cards, a cousin of the race-home board games, like the wooden board you get out in the evening. With four players it is two against two: on your turn, you play a card and move a pawn.',
+        'You win when your team’s eight pawns are home. Your partner helps you, and you help your partner.',
+        'After dozens of games with the family, I wanted my in-laws to be able to play without waiting for guests. They are my first testers.',
       ],
     },
     sections: [
       {
-        title: { fr: 'Pensé pour les seniors, et pour jouer avec eux', en: 'Made for seniors, and for playing with them' },
+        title: { fr: 'Confortable à jouer', en: 'Comfortable to play' },
         items: {
           fr: ['Gros caractères, gros boutons, cartes faciles à lire', 'Un guide pas à pas pendant la première partie', 'Thème clair ou thème sombre', 'Aucun compte à créer'],
           en: ['Large print, large buttons, cards that are easy to read', 'A step-by-step guide during your first game', 'Light or dark theme', 'No account to create'],
         },
       },
       {
-        title: { fr: 'Jouez comme vous voulez', en: 'Play the way you like' },
+        title: { fr: 'Les façons de jouer', en: 'Ways to play' },
         items: {
           fr: [
             "Contre l'ordinateur, en trois niveaux : facile, normal ou difficile",
             'À plusieurs sur un seul téléphone : on se le passe, les cartes restent cachées',
-            'En réseau local : toute la famille sur la même partie, chacun sur son téléphone, sur le Wi-Fi de la maison',
+            'Sur le Wi-Fi de la maison, chacun sur son téléphone',
             'À 4 joueurs (2 équipes) ou à 6 joueurs (3 équipes)',
           ],
           en: [
             'Against the computer, at three levels: easy, normal or hard',
             'Several players on one phone: pass it around, the cards stay hidden',
-            'On the local network: the whole family in the same game, each on their own phone, over the home Wi-Fi',
+            'Over the home Wi-Fi, each on their own phone',
             'With 4 players (2 teams) or 6 players (3 teams)',
           ],
         },
@@ -154,18 +150,9 @@ export const games: Game[] = [
         },
       },
     ],
-    closing: {
-      fr: 'Le jeu est gratuit, avec des publicités entre les parties. Un achat unique les retire pour de bon. Vos réglages et vos parties restent sur votre téléphone : le jeu n’a ni compte ni serveur.',
-      en: 'The game is free, with ads between games. A one-time purchase removes them for good. Your settings and your games stay on your phone: the game has no account and no server.',
-    },
-    whatsNew: {
-      fr: "Première version de Takitik : jouez contre l'ordinateur, à plusieurs sur un même téléphone ou en réseau local, avec les règles françaises, suisses ou allemandes.",
-      en: 'The first version of Takitik: play against the computer, with several players on one phone or on the local network, with French, Swiss or German rules.',
-    },
-    highlights: {
-      fr: ['Gros caractères', 'Jusqu’à 6 joueurs', 'Wi-Fi de la maison'],
-      en: ['Large print', 'Up to 6 players', 'Home Wi-Fi play'],
-    },
+    closing: { fr: 'Takitik est gratuit, avec de la publicité entre les parties. Un achat unique la retire. Le jeu n’a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.', en: 'Takitik is free, with ads between games. A one-time purchase removes them. The game has no account and no server: your settings and your games stay on your phone.' },
+    whatsNew: { fr: 'La première version : contre l’ordinateur, à plusieurs sur un téléphone ou sur le Wi-Fi, avec les règles françaises, suisses ou allemandes.', en: 'The first version: against the computer, several players on one phone or over Wi-Fi, with French, Swiss or German rules.' },
+    highlights: { fr: ['2 à 3 équipes', 'Jusqu’à 6 joueurs', 'Wi-Fi de la maison'], en: ['2 or 3 teams', 'Up to 6 players', 'Home Wi-Fi play'] },
     facts: {
       genre: { fr: 'Jeu de société, pions et cartes', en: 'Board game, pawns and cards' },
       players: { fr: '1 à 6 (4 en 2 équipes, 6 en 3 équipes)', en: '1 to 6 (4 in 2 teams, 6 in 3 teams)' },
@@ -175,7 +162,7 @@ export const games: Game[] = [
       },
       languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish' },
       rating: { fr: 'Classification en cours', en: 'Rating pending' },
-      audience: { fr: 'Adultes et seniors, en famille', en: 'Adults and seniors, with family' },
+      audience: { fr: 'Adultes, en solo ou en famille', en: 'Adults, solo or with family' },
       platforms: { fr: 'Android, puis iPhone et iPad', en: 'Android, then iPhone and iPad' },
       offline: { fr: 'Oui, sans compte ni serveur', en: 'Yes, no account and no server' },
       ads: { fr: 'Oui, entre les parties', en: 'Yes, between games' },
@@ -193,7 +180,7 @@ export const games: Game[] = [
     // Screens cut out of the App Store pictures that the game draws itself (takitik: tools/store/screenshots.tscn, --store=ios).
     shotsByLang: true,
     shots: [
-      { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main, en gros caractères', en: 'The wooden board with the four players’ pawns and the cards in hand, in large print' } },
+      { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main', en: 'The wooden board with the four players’ pawns and the cards in hand' } },
       { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
       { file: '3_rules.png', alt: { fr: 'Nouvelle partie : règles françaises, suisses ou allemandes, contre l’ordinateur, à plusieurs ou en réseau local', en: 'New game: French, Swiss or German rules, against the computer, several players or on the local network' } },
       { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
@@ -207,27 +194,23 @@ export const games: Game[] = [
     storeTitle: { fr: 'Kategorik : la patience des catégories', en: 'Kategorik: The Category Solitaire' },
     kicker: { fr: 'Patience de mots et d’images', en: 'Word and picture solitaire' },
     tagline: { fr: 'Rangez les mots, trouvez les catégories', en: 'Sort the words, find the categories' },
-    pitch: {
-      fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver. Chaque carte doit rejoindre les siennes avant la fin des coups. Il n’y a pas de chrono et le texte est en gros caractères.',
-      en: 'Cards with words or pictures, and hidden categories to find. Each card has to join its own before the moves run out. There is no timer and the text is in large print.',
-    },
+    pitch: { fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver avant la fin des coups. Il n’y a pas de chrono, prenez votre temps.', en: 'Cards with words or pictures, and hidden categories to find before the moves run out. There is no timer, so take your time.' },
     stats: [
       { value: '300', label: { fr: 'niveaux', en: 'levels' } },
       { value: '200+', label: { fr: 'catégories', en: 'categories' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: {
-      fr: 'Une patience avec des mots et des images à ranger par catégories, sans chrono.',
-      en: 'A solitaire where you sort words and pictures into categories, with no timer.',
-    },
+    short: { fr: 'Une patience de mots et d’images à ranger par catégories, pour la pause café.', en: 'A word and picture solitaire where you sort cards into categories, made for a coffee break.' },
     intro: {
       fr: [
-        'Kategorik est une patience où les cartes portent des mots ou des images. Des catégories se cachent dedans : des fromages, des capitales, des choses rouges.',
-        'Posez une carte catégorie en haut, puis rangez-y ses cartes avant la fin des coups. Quand elles y sont toutes, la catégorie s’envole et libère sa place.',
+        'Kategorik est une patience avec des mots et des images. À vous de trouver ce qui va ensemble : des fromages, des capitales, des choses rouges.',
+        'Vous posez une carte catégorie en haut, puis vous lui apportez ses cartes avant la fin des coups. Une fois complète, elle s’envole et libère la place.',
+        'J’ai développé Kategorik pour ma mamie, qui adore les jeux de cartes.',
       ],
       en: [
-        'Kategorik is a solitaire where the cards carry words or pictures. Categories hide among them: cheeses, capital cities, red things.',
-        'Put a category card at the top, then sort its cards onto it before the moves run out. When they are all there, the category flies away and frees its slot.',
+        'Kategorik is a solitaire with words and pictures. You work out what goes together: cheeses, capital cities, red things.',
+        'You put a category card at the top, then bring it its cards before the moves run out. Once complete, it flies away and frees the slot.',
+        'I made Kategorik for my gran, who loves card games.',
       ],
     },
     sections: [
@@ -263,14 +246,8 @@ export const games: Game[] = [
         },
       },
     ],
-    closing: {
-      fr: 'Le jeu est gratuit, avec des publicités entre les niveaux, jamais au milieu. Un achat unique les retire, proposé à partir de 16 ans. Il n’y a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.',
-      en: 'The game is free, with ads between levels, never in the middle of one. A one-time purchase removes them, offered from age 16. There is no account and no server: your settings and your games stay on your phone.',
-    },
-    whatsNew: {
-      fr: 'Kategorik se prépare pour sa sortie : les 300 niveaux, le défi du jour et les neuf langues sont déjà là.',
-      en: 'Kategorik is getting ready for release: the 300 levels, the daily challenge and the nine languages are already in.',
-    },
+    closing: { fr: 'Kategorik est gratuit. La publicité passe entre les niveaux, jamais au milieu, et un achat unique la retire (proposé à partir de 16 ans). Il n’y a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.', en: 'Kategorik is free. Ads show between levels, never in the middle of one, and a one-time purchase removes them (offered from age 16). There is no account and no server: your settings and your games stay on your phone.' },
+    whatsNew: { fr: 'Je prépare la sortie. Les 300 niveaux, le défi du jour et les neuf langues sont déjà là.', en: 'I am getting the release ready. The 300 levels, the daily challenge and the nine languages are already in.' },
     highlights: {
       fr: ['Sans chrono', 'Gros caractères', '9 langues'],
       en: ['No timer', 'Large print', '9 languages'],
@@ -281,7 +258,7 @@ export const games: Game[] = [
       modes: { fr: 'Niveaux et défi du jour', en: 'Levels and daily challenge' },
       languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish' },
       rating: { fr: 'Classification en cours', en: 'Rating pending' },
-      audience: { fr: 'Adultes et seniors, en famille', en: 'Adults and seniors, with family' },
+      audience: { fr: 'Adultes, en solo ou en famille', en: 'Adults, solo or with family' },
       platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
       offline: { fr: 'Oui, sans compte ni serveur', en: 'Yes, no account and no server' },
       ads: { fr: 'Oui, entre les niveaux', en: 'Yes, between levels' },
@@ -311,28 +288,24 @@ export const games: Game[] = [
     name: 'Wild Wings',
     storeTitle: { fr: 'Wild Wings : Sky Animals', en: 'Wild Wings: Sky Animals' },
     kicker: { fr: 'Arcade à un doigt', en: 'One-finger arcade' },
-    tagline: { fr: 'Déployez vos ailes, sauvez vos compagnons', en: 'Spread your wings, rescue your friends' },
-    pitch: {
-      fr: 'Vos amis les animaux sont en cage. Battez des ailes, faufilez-vous entre les obstacles et foncez dans les cages pour les libérer, de la ferme jusqu’à l’espace.',
-      en: 'Your animal friends are caged. Flap your wings, weave between the obstacles and crash into the cages to set them free, from the farm all the way to space.',
-    },
+    tagline: { fr: 'Un doigt pour voler, des amis à libérer', en: 'One finger to fly, friends to free' },
+    pitch: { fr: 'Vos amis les animaux sont en cage. Touchez l’écran pour voler, évitez les obstacles et foncez dans les cages, de la ferme jusqu’à l’espace.', en: 'Your animal friends are caged. Tap to fly, dodge the obstacles and crash into the cages, from the farm all the way to space.' },
     stats: [
       { value: '14', label: { fr: 'mondes', en: 'worlds' } },
       { value: '200+', label: { fr: 'compagnons', en: 'companions' } },
       { value: '1', label: { fr: 'doigt suffit', en: 'finger is enough' } },
     ],
-    short: {
-      fr: 'Vos compagnons sont en cage : sauvez-les à travers 14 mondes, jusqu’à l’espace.',
-      en: 'Your friends are caged: rescue them across 14 worlds, all the way to space.',
-    },
+    short: { fr: 'Un jeu d’arcade à un doigt pour libérer des animaux, à travers 14 mondes.', en: 'A one-finger arcade game where you free animals across 14 worlds.' },
     intro: {
       fr: [
-        'Vos amis de la ferme et des quatre coins du monde ont été capturés et enfermés dans des cages. Vous seul pouvez les libérer : déployez vos ailes et volez à leur secours, de la ferme jusqu’à l’espace.',
-        'Touchez l’écran pour battre des ailes, passez entre les obstacles et foncez dans les cages pour libérer vos compagnons. Les parties sont courtes et se jouent d’un doigt.',
+        'Des animaux de la ferme et du monde entier ont été mis en cage. Vous volez à leur secours, monde après monde, jusqu’à l’espace.',
+        'Un toucher fait battre les ailes. Passez entre les obstacles et foncez dans les cages. Les parties sont courtes, parfait pour une pause café.',
+        'J’ai fait Wild Wings pour retrouver les premiers mini-jeux d’obstacles auxquels je jouais plus jeune.',
       ],
       en: [
-        'Your friends from the farm and from all over the world have been caught and locked in cages. Only you can set them free: spread your wings and fly to the rescue, from the farm all the way to space.',
-        'Tap to flap your wings, squeeze between the obstacles and fly into the cages to free your friends. Runs are short and need only one finger.',
+        'Animals from the farm and from all over the world have been caged. You fly to their rescue, world after world, up to space.',
+        'A tap flaps your wings. Pass between the obstacles and fly into the cages. Runs are short, just right for a coffee break.',
+        'I made Wild Wings to get back to the first little obstacle games I played when I was younger.',
       ],
     },
     sections: [
@@ -380,7 +353,7 @@ export const games: Game[] = [
         },
       },
       {
-        title: { fr: 'Des cadeaux chaque jour', en: 'Gifts every day' },
+        title: { fr: 'La carte et les récompenses', en: 'The map and the rewards' },
         items: {
           fr: [
             'La carte des îles : voyez combien d’animaux vous avez libérés dans chaque monde et repartez de celui de votre choix',
@@ -397,14 +370,8 @@ export const games: Game[] = [
         },
       },
     ],
-    closing: {
-      fr: 'Gratuit, sans compte et hors ligne, sur téléphone, tablette ou pliable, en portrait. Les vidéos publicitaires servent à continuer une partie, doubler vos gains, repartir d’un monde déjà atteint, changer de mission ou essayer un animal. Un achat unique « Premium » (à partir de 16 ans) supprime toutes les publicités.',
-      en: 'Free, no account and offline, on phone, tablet or foldable, in portrait. Ad videos let you continue a run, double your winnings, start from a world you already reached, swap a mission or try an animal. A one-time “Premium” purchase (for players aged 16 and over) removes all ads.',
-    },
-    whatsNew: {
-      fr: 'Première version de Wild Wings : vos compagnons sont en cage, volez à leur secours à travers 14 mondes. Lave qui jaillit des portes, effets surprises dans l’espace, plus de 200 animaux à libérer, roue de la chance, coffres, défis du jour et diamants.',
-      en: 'First release of Wild Wings: your friends are caged, fly to the rescue across 14 worlds. Lava bursting out of the gates, surprise effects in space, over 200 animals to free, lucky wheel, chests, daily challenges and diamonds.',
-    },
+    closing: { fr: 'Wild Wings est gratuit, sans compte et hors ligne, en portrait, sur téléphone, tablette ou pliable. Les vidéos publicitaires servent à continuer une partie, doubler vos gains, repartir d’un monde déjà atteint, changer de mission ou essayer un animal. Un achat unique « Premium » (à partir de 16 ans) supprime toutes les publicités.', en: 'Wild Wings is free, with no account and offline play, in portrait, on phone, tablet or foldable. Ad videos let you continue a run, double your winnings, start from a world you already reached, swap a mission or try an animal. A one-time “Premium” purchase (ages 16 and over) removes all ads.' },
+    whatsNew: { fr: 'La première version : 14 mondes, de la lave qui jaillit des portes, des surprises dans l’espace et plus de 200 animaux à libérer. Il y a aussi la roue de la chance, les coffres, les défis du jour et les diamants.', en: 'The first version: 14 worlds, lava bursting out of the gates, surprises in space and over 200 animals to free. There is also the lucky wheel, the chests, the daily challenges and the diamonds.' },
     highlights: {
       fr: ['14 mondes', '200 compagnons', 'Hors ligne'],
       en: ['14 worlds', '200 companions', 'Offline'],
@@ -415,7 +382,7 @@ export const games: Game[] = [
       modes: { fr: 'Parties courtes à un doigt, en portrait', en: 'Short one-finger runs, in portrait' },
       languages: { fr: 'Français, anglais', en: 'English, French' },
       rating: { fr: 'PEGI 3', en: 'PEGI 3' },
-      audience: { fr: 'Tout public, à partir de 13 ans', en: 'Everyone, ages 13 and up' },
+      audience: { fr: '13 ans et plus', en: 'Ages 13 and up' },
       platforms: { fr: 'Android (téléphone, tablette, pliable)', en: 'Android (phone, tablet, foldable)' },
       offline: { fr: 'Oui, sans compte', en: 'Yes, no account' },
       ads: { fr: 'Oui, surtout des vidéos facultatives contre des bonus', en: 'Yes, mostly optional videos for bonuses' },
@@ -446,32 +413,28 @@ export const games: Game[] = [
     storeTitle: { fr: 'Fish & Chill : pêche détente', en: 'Fish & Chill: Cozy Fishing' },
     kicker: { fr: 'Pêche détente en pixel art', en: 'Cozy pixel-art fishing' },
     tagline: { fr: 'Posez la hache, prenez la canne', en: 'Put down the axe, pick up the rod' },
-    pitch: {
-      fr: 'Un bûcheron range sa hache et hérite de la canne d’Odette. Dix lieux qui vivent du matin à la nuit, 102 espèces à sortir de l’eau et une légende à percer : l’Esprit du lac.',
-      en: 'A lumberjack puts down the axe and inherits Odette’s rod. Ten places that live from dawn to night, 102 species to reel in and a legend to uncover: the Spirit of the Lake.',
-    },
+    pitch: { fr: 'Un bûcheron range sa hache et hérite de la canne d’Odette. Il vous reste à pêcher, sur dix lieux qui changent du matin à la nuit, et à découvrir l’Esprit du lac.', en: 'A lumberjack puts down the axe and inherits Odette’s rod. All that is left is to fish, in ten places that change from dawn to night, and to find the Spirit of the Lake.' },
     stats: [
       { value: '10', label: { fr: 'lieux de pêche', en: 'fishing spots' } },
       { value: '102', label: { fr: 'espèces', en: 'species' } },
-      { value: '0', label: { fr: 'stress', en: 'stress' } },
+      { value: '10', label: { fr: 'gardiens', en: 'keepers' } },
     ],
-    short: {
-      fr: 'Pêche détente en pixel art : 10 lieux, 102 espèces, une histoire et des légendes.',
-      en: 'Cozy pixel-art fishing: 10 places, 102 species, a story and legends.',
-    },
+    short: { fr: 'Un jeu de pêche tranquille en pixel art, avec dix lieux et 102 espèces.', en: 'A quiet pixel-art fishing game, with ten places and 102 species.' },
     intro: {
       fr: [
-        'Après des années à abattre des arbres, votre bûcheron range sa hache. Odette, la plus grande pêcheuse de la vallée, vous a laissé sa cabane, sa canne en bambou et son carnet : dix lieux, dix gardiens à rencontrer, et une légende, l’Esprit du lac.',
-        'Maintenez pour viser, relâchez pour lancer, ferrez quand ça mord et moulinez sans casser la ligne. Une pêche douce et facile, pensée pour se détendre.',
+        'Votre bûcheron en a fini avec les arbres. Odette, la plus grande pêcheuse de la vallée, vous a laissé sa cabane, sa canne en bambou et son carnet. Il y a dix lieux, dix gardiens à rencontrer et une légende, l’Esprit du lac.',
+        'Maintenez pour viser, relâchez pour lancer. Quand ça mord, ferrez, puis moulinez sans casser la ligne. Rien ne presse.',
+        'J’aime le côté détente des jeux de pêche, et je voulais avoir le mien.',
       ],
       en: [
-        'After years of felling trees, your lumberjack puts the axe away. Odette, the greatest angler in the valley, has left you her cabin, her bamboo rod and her notebook: ten places, ten keepers to meet, and a legend, the Spirit of the Lake.',
-        'Hold to aim, release to cast, strike when it bites and reel in without snapping the line. Gentle, easy fishing, made to unwind.',
+        'Your lumberjack is done with trees. Odette, the greatest angler in the valley, has left you her cabin, her bamboo rod and her notebook. There are ten places, ten keepers to meet and a legend, the Spirit of the Lake.',
+        'Hold to aim, release to cast. When it bites, strike, then reel in without snapping the line. There is no hurry.',
+        'I love how relaxing fishing games are, and I wanted one of my own.',
       ],
     },
     sections: [
       {
-        title: { fr: '10 lieux vivants', en: '10 living places' },
+        title: { fr: '10 lieux de pêche', en: '10 fishing places' },
         items: {
           fr: [
             'La ferme, la forêt d’automne, le marais, le lac alpin, la jungle, la vallée des cerisiers, le lac du volcan, l’océan, l’oasis et la banquise',
@@ -527,14 +490,8 @@ export const games: Game[] = [
         },
       },
     ],
-    closing: {
-      fr: 'Gratuit, sans connexion obligatoire, pensé pour se détendre. Contient des publicités, dont des vidéos facultatives pour des bonus.',
-      en: 'Free, no connection required, made to unwind. Contains ads, including optional videos for bonuses.',
-    },
-    whatsNew: {
-      fr: 'Le jeu se prépare pour sa sortie : dix lieux, 102 espèces et l’histoire d’Odette sont déjà là.',
-      en: 'The game is getting ready for release: ten places, 102 species and Odette’s story are already in.',
-    },
+    closing: { fr: 'Le jeu est gratuit et ne demande pas de connexion. Il contient de la publicité, dont des vidéos facultatives pour des bonus.', en: 'The game is free and needs no connection. It contains ads, including optional videos for bonuses.' },
+    whatsNew: { fr: 'Les dix lieux, les 102 espèces et l’histoire d’Odette sont déjà là. La sortie viendra plus tard.', en: 'The ten places, the 102 species and Odette’s story are already in. The release will come later.' },
     highlights: {
       fr: ['10 lieux', '102 espèces', 'Pêche détente'],
       en: ['10 places', '102 species', 'Cozy fishing'],
@@ -545,14 +502,14 @@ export const games: Game[] = [
       modes: { fr: 'Histoire et pêche libre, en paysage', en: 'Story and free fishing, in landscape' },
       languages: { fr: 'Français', en: 'French' },
       rating: { fr: 'Classification en cours', en: 'Rating pending' },
-      audience: { fr: 'Tout public, à partir de 13 ans', en: 'Everyone, ages 13 and up' },
+      audience: { fr: '13 ans et plus', en: 'Ages 13 and up' },
       platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
       offline: { fr: 'Oui, sans connexion obligatoire', en: 'Yes, no connection required' },
       ads: { fr: 'Oui, dont des vidéos facultatives', en: 'Yes, including optional videos' },
       iap: { fr: 'Aucun', en: 'None' },
       version: '0.8.2',
     },
-    status: { fr: 'En préparation pour les stores', en: 'Getting ready for the stores' },
+    status: { fr: 'Plus tard', en: 'Later' },
     storeUrls: { play: null, appStore: null },
     privacyUrl: null,
     dataSafety: {

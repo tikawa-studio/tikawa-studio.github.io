@@ -7,8 +7,20 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
-  fr: { title: 'Nos jeux', description: 'Takitik, Kategorik, Wild Wings et Fish & Chill : les jeux mobiles de Tikawa Studio pour Android, iPhone et iPad.', eyebrow: 'Nos jeux', h1: 'Choisissez votre prochain bon moment.', lead: 'Un jeu de pions en équipe, une patience de mots et d’images, un jeu d’arcade où l’on sauve des animaux et un jeu de pêche pour souffler. Les quatre sont gratuits et se jouent sans compte.' },
-  en: { title: 'Our games', description: 'Takitik, Kategorik, Wild Wings and Fish & Chill: the mobile games of Tikawa Studio for Android, iPhone and iPad.', eyebrow: 'Our games', h1: 'Pick your next good time.', lead: 'A team game of pawns, a word and picture solitaire, an arcade game where you rescue animals and a fishing game to unwind. All four are free and need no account.' },
+  fr: {
+    title: 'Mes jeux',
+    description: 'Takitik, Kategorik, Wild Wings et bientôt Fish & Chill : les petits jeux mobiles de Tikawa Studio.',
+    eyebrow: 'Mes jeux',
+    h1: 'Des jeux pour souffler un peu.',
+    lead: 'Takitik arrive en premier, puis Kategorik et Wild Wings. Fish & Chill attendra un peu. Ils sont tous gratuits.',
+  },
+  en: {
+    title: 'My games',
+    description: 'Takitik, Kategorik, Wild Wings and later Fish & Chill: the small mobile games of Tikawa Studio.',
+    eyebrow: 'My games',
+    h1: 'Games for a little breather.',
+    lead: 'Takitik comes first, then Kategorik and Wild Wings. Fish & Chill will wait a little. They are all free.',
+  },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.games[other]} current="games">

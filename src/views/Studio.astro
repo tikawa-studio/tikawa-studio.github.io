@@ -7,62 +7,30 @@ const { lang } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
   fr: {
-    title: 'Notre histoire',
-    description: 'Tikawa Studio est un studio français indépendant de jeux mobiles. Ses jeux s’affichent en gros caractères et se jouent en famille.',
+    title: 'Mon histoire',
+    description: 'Je m’appelle Corentin, développeur d’applications mobiles. Je crée seul les jeux de Tikawa Studio, en France.',
     eyebrow: 'Le studio',
-    h1: 'Petit studio, grandes tablées.',
-    lead: 'Tikawa Studio est un studio français indépendant. On y fait des jeux mobiles pour toute la famille, sans se presser.',
-    chapters: [
-      ['Le déclic', [
-        'On voulait jouer ensemble, des petits-enfants aux grands-parents. Sur téléphone, les jeux de société qu’on connaissait avaient des textes minuscules, allaient trop vite ou demandaient un compte avant la première partie.',
-        'Nos jeux démarrent en une seconde et s’affichent en gros caractères. Takitik se joue même à plusieurs, sur un seul téléphone ou sur le Wi-Fi de la maison.',
-      ]],
-      ['Un nom qui sent le café', [
-        'Tikawa vient de « p’tit kawa », un petit café en argot : le moment où l’on pose tout pour souffler un peu. On aimerait que nos parties ressemblent à ça.',
-        'D’où la mascotte : une tasse fumante avec une moustache en guidon et un regard malicieux.',
-      ]],
-      ['Notre façon de faire', [
-        'Chaque jeu est pensé d’abord pour le téléphone, avec de gros boutons, des textes en grands caractères et des contrastes francs dès la première maquette.',
-        'Nos jeux sont faits avec Godot, un moteur libre et gratuit. Ils fonctionnent sans connexion et sans compte, et chaque écran est vérifié dans chaque langue.',
-      ]],
-      ['Gratuit, sans abonnement', [
-        'Quand un jeu affiche de la publicité et propose de la retirer, c’est un achat unique, pour de bon. Les achats et la publicité personnalisée sont réservés aux joueurs d’au moins 16 ans.',
-      ]],
-    ],
-    numbersTitle: 'Le studio en quelques chiffres',
-    numbers: [['4', 'jeux en route'], ['0', 'compte à créer'], ['9', 'langues dans Takitik'], ['100 %', 'fait avec Godot']],
+    h1: 'Un développeur, une tasse de café.',
+    lead: 'Tikawa Studio, c’est moi, Corentin. Je fais des petits jeux mobiles pour les moments où l’on souffle.',
+    chapters: [['Apprendre à faire des jeux', ['Mon métier, c’est de développer des applications mobiles. J’avais envie d’apprendre à faire des jeux vidéo, des jeux simples et amusants.']], ['La discussion du café', ['Un jour, autour d’un café, mes collègues et moi avons décidé de créer chacun notre micro-entreprise et de devenir développeurs indépendants.']], ['Un p’tit kawa', ['Tikawa vient de « p’tit kawa », un petit café en argot, le moment où l’on pose tout pour souffler. D’où la mascotte : une tasse fumante avec une moustache en guidon.']], ['Mes premiers testeurs', ['Après des dizaines de parties en famille, j’ai voulu que mes beaux-parents puissent jouer à Takitik sans attendre des invités. Ils en sont à des dizaines de parties et se disputent chaque victoire.']], ['Comment je travaille', ['Je développe mes jeux seul, avec Godot, un moteur libre et gratuit.']], ['Gratuit, sans abonnement', ['Quand un jeu affiche de la publicité et propose de la retirer, c’est un achat unique. Les achats et la publicité personnalisée sont réservés aux joueurs d’au moins 16 ans.']]],
+    numbersTitle: 'En quelques chiffres',
+    numbers: [['1', 'développeur'], ['4', 'jeux en préparation'], ['9', 'langues dans Takitik'], ['100 %', 'fait avec Godot']],
     labelTitle: 'Tikawa Games',
-    label: 'La marque de nos jeux. Son logo reprend la tasse à moustache, manette devant elle.',
-    cta: 'Voir nos jeux',
+    label: 'La marque de mes jeux. Son logo reprend la tasse à moustache, manette devant elle.',
+    cta: 'Voir les jeux',
   },
   en: {
-    title: 'Our story',
-    description: 'Tikawa Studio is an independent French mobile game studio. Its games use large print and are made to play with family.',
+    title: 'My story',
+    description: 'I’m Corentin, a mobile app developer. I make the Tikawa Studio games on my own, in France.',
     eyebrow: 'The studio',
-    h1: 'Small studio, big tables.',
-    lead: 'Tikawa Studio is an independent French studio. We make mobile games for the whole family, and we take our time.',
-    chapters: [
-      ['The spark', [
-        'We wanted to play together, from grandchildren to grandparents. On a phone, the board games we knew had tiny text, moved too fast or asked for an account before the first game.',
-        'Our games start in a second and use large print. Takitik can even be played by several people, on one phone or over the home Wi-Fi.',
-      ]],
-      ['A name that smells of coffee', [
-        'Tikawa comes from “p’tit kawa”, French slang for a little coffee: the moment you put everything down for a short break. We would like our games to feel like that.',
-        'Hence the mascot: a steaming cup with a handlebar moustache and a cheeky look.',
-      ]],
-      ['How we work', [
-        'Every game is designed for the phone first, with big buttons, large print and strong contrast from the very first mock-up.',
-        'Our games are made with Godot, a free and open-source engine. They work offline and without an account, and every screen is checked in every language.',
-      ]],
-      ['Free, no subscription', [
-        'When a game shows ads and offers to remove them, it is a one-time purchase, for good. Purchases and personalised ads are only for players aged 16 and over.',
-      ]],
-    ],
-    numbersTitle: 'The studio in a few numbers',
-    numbers: [['4', 'games on the way'], ['0', 'accounts to create'], ['9', 'languages in Takitik'], ['100%', 'made with Godot']],
+    h1: 'One developer, one cup of coffee.',
+    lead: 'Tikawa Studio is me, Corentin. I make small mobile games for the moments when you take a breather.',
+    chapters: [['Learning to make games', ['My job is developing mobile apps. I wanted to learn how to make video games, simple and fun ones.']], ['The coffee talk', ['One day, over coffee, my colleagues and I decided that each of us would set up our own small business and become an indie developer.']], ['A little coffee', ['Tikawa comes from “p’tit kawa”, French slang for a little coffee, the moment you put everything down. Hence the mascot: a steaming cup with a handlebar moustache.']], ['My first testers', ['After dozens of games with the family, I wanted my in-laws to be able to play Takitik without waiting for guests. They have played dozens of games since and fight for every win.']], ['How I work', ['I develop my games on my own, with Godot, a free and open-source engine.']], ['Free, no subscription', ['When a game shows ads and offers to remove them, it is a one-time purchase. Purchases and personalised ads are only for players aged 16 and over.']]],
+    numbersTitle: 'A few numbers',
+    numbers: [['1', 'developer'], ['4', 'games in the works'], ['9', 'languages in Takitik'], ['100%', 'made with Godot']],
     labelTitle: 'Tikawa Games',
-    label: 'The label for our games. Its logo is the same moustached cup, with a game controller in front of it.',
-    cta: 'See our games',
+    label: 'The label for my games. Its logo is the same moustached cup, with a game controller in front of it.',
+    cta: 'See the games',
   },
 }[lang];
 ---
