@@ -182,10 +182,10 @@ export const games: Game[] = [
     shots: [
       { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main', en: 'The wooden board with the four players’ pawns and the cards in hand' } },
       { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
-      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : règles françaises, suisses ou allemandes, contre l’ordinateur, à plusieurs ou en réseau local', en: 'New game: French, Swiss or German rules, against the computer, several players or on the local network' } },
+      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : seul, à plusieurs ou en Wi-Fi, avec les règles françaises, suisses, allemandes ou le Toc français', en: 'New game: alone, together or over Wi-Fi, with French, Swiss, German or French Toc rules' } },
       { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
       { file: '4_tour.png', alt: { fr: 'Le guide de la première partie explique le plateau pas à pas', en: 'The first-game guide explains the board step by step' } },
-      { file: '5_won.png', alt: { fr: 'Victoire de l’équipe et succès débloqué, sous les confettis', en: 'The team wins and unlocks an achievement, under the confetti' } },
+      { file: '5_won.png', alt: { fr: 'Victoire de l’équipe, avec les chiffres de la partie, sous les confettis', en: 'The team wins, with the figures of the game, under the confetti' } },
     ],
   },
   {
@@ -233,13 +233,13 @@ export const games: Game[] = [
         items: {
           fr: [
             'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
-            'Quatre thèmes d’affichage',
+            'Cinq thèmes d’affichage',
             'Des missions du jour, des succès et des avatars',
             'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc',
           ],
           en: [
             'A daily challenge: the same level for everyone, with a grid of your moves to share',
-            'Four display themes',
+            'Five display themes',
             'Daily missions, achievements and avatars',
             'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish',
           ],
@@ -276,7 +276,7 @@ export const games: Game[] = [
     // Screens drawn by the game itself (solitaire repository).
     shotsByLang: true,
     shots: [
-      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes en timbres avec des mots et des images, et la pioche en bas', en: 'The board: stamp-shaped cards with words and pictures, and the draw pile at the bottom' } },
+      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes avec des mots et des images, et la pioche en bas', en: 'The board: cards with words and pictures, and the draw pile at the bottom' } },
       { file: '2_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
       { file: '3_home.png', alt: { fr: 'L’accueil : une carte postale, les missions du jour et le bouton Jouer', en: 'The home screen: a postcard, the daily missions and the Play button' } },
       { file: '4_daily.png', alt: { fr: 'Le défi du jour, avec sa date et le nombre de catégories à trouver', en: 'The daily challenge, with its date and the number of categories to find' } },
@@ -403,7 +403,7 @@ export const games: Game[] = [
       { file: '2_worlds.jpg', alt: { fr: 'Aperçu des mondes, de la ferme à l’espace', en: 'Overview of the worlds, from the farm to space' } },
       { file: '3_map.jpg', alt: { fr: 'La carte des îles avec les animaux libérés dans chaque monde', en: 'The island map with the animals freed in each world' } },
       { file: '4_lava.jpg', alt: { fr: 'Le monde de lave et ses portes qui crachent du feu', en: 'The lava world and its fire-spitting gates' } },
-      { file: '5_shop.jpg', alt: { fr: 'La boutique des compagnons en petits cubes', en: 'The shop of cube-drawn companions' } },
+      { file: '5_shop.jpg', alt: { fr: 'La boutique : l’album des compagnons en petits cubes', en: 'The shop: the album of cube-drawn companions' } },
       { file: '6_wheel.jpg', alt: { fr: 'La roue de la chance et ses cadeaux du jour', en: 'The lucky wheel and its daily gifts' } },
     ],
   },
