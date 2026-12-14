@@ -81,15 +81,15 @@ export const games: Game[] = [
       { value: '4', label: { fr: 'variantes de règles', en: 'rule variants' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: { fr: 'Le jeu de pions et de cartes en équipe, pour une soirée tranquille ou un dimanche en famille.', en: 'The team game of pawns and cards, for a quiet evening or a Sunday with family.' },
+    short: { fr: 'Pions et cartes en équipe, pour un soir tranquille ou un dimanche en famille.', en: 'Pawns and cards in teams, for a quiet evening or a Sunday with family.' },
     intro: {
       fr: [
-        'Takitik est un jeu de pions et de cartes en équipe, de la famille des petits chevaux, comme le plateau en bois qu’on sort le soir. À quatre, vous jouez à deux contre deux : à votre tour, vous posez une carte et avancez un pion.',
+        'Takitik est un jeu de pions et de cartes en équipe, de la famille des petits chevaux, comme le plateau en bois qu’on sort en famille ou entre amis. À quatre, vous jouez à deux contre deux : à votre tour, vous posez une carte et avancez un pion.',
         'Vous gagnez quand les huit pions de votre équipe sont rentrés. Votre partenaire vous aide, et vous l’aidez.',
         'Après des dizaines de parties en famille, j’ai voulu que mes beaux-parents puissent jouer sans attendre des invités. Ce sont mes premiers testeurs.',
       ],
       en: [
-        'Takitik is a team game of pawns and cards, a cousin of the race-home board games, like the wooden board you get out in the evening. With four players it is two against two: on your turn, you play a card and move a pawn.',
+        'Takitik is a team game of pawns and cards, a cousin of the race-home board games, like the wooden board you get out with family or friends. With four players it is two against two: on your turn, you play a card and move a pawn.',
         'You win when your team’s eight pawns are home. Your partner helps you, and you help your partner.',
         'After dozens of games with the family, I wanted my in-laws to be able to play without waiting for guests. They are my first testers.',
       ],
@@ -200,7 +200,7 @@ export const games: Game[] = [
       { value: '200+', label: { fr: 'catégories', en: 'categories' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: { fr: 'Une patience de mots et d’images à ranger par catégories, pour la pause café.', en: 'A word and picture solitaire where you sort cards into categories, made for a coffee break.' },
+    short: { fr: 'Patience de mots et d’images à ranger par catégories, pour un moment détente.', en: 'A word and picture solitaire: sort the cards into categories and unwind.' },
     intro: {
       fr: [
         'Kategorik est une patience avec des mots et des images. À vous de trouver ce qui va ensemble : des fromages, des capitales, des choses rouges.',
@@ -382,7 +382,7 @@ export const games: Game[] = [
       modes: { fr: 'Parties courtes à un doigt, en portrait', en: 'Short one-finger runs, in portrait' },
       languages: { fr: 'Français, anglais', en: 'English, French' },
       rating: { fr: 'PEGI 3', en: 'PEGI 3' },
-      audience: { fr: '13 ans et plus', en: 'Ages 13 and up' },
+      audience: { fr: 'Tout public, enfants compris', en: 'All ages, children included' },
       platforms: { fr: 'Android (téléphone, tablette, pliable)', en: 'Android (phone, tablet, foldable)' },
       offline: { fr: 'Oui, sans compte', en: 'Yes, no account' },
       ads: { fr: 'Oui, surtout des vidéos facultatives contre des bonus', en: 'Yes, mostly optional videos for bonuses' },
