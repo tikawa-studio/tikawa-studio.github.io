@@ -191,7 +191,7 @@ export const games: Game[] = [
   {
     slug: 'kategorik',
     name: 'Kategorik',
-    storeTitle: { fr: 'Kategorik : la patience des catégories', en: 'Kategorik: The Category Solitaire' },
+    storeTitle: { fr: 'Kategorik : le tour des mots', en: 'Kategorik: Around the Words' },
     kicker: { fr: 'Patience de mots et d’images', en: 'Word and picture solitaire' },
     tagline: { fr: 'Rangez les mots, trouvez les catégories', en: 'Sort the words, find the categories' },
     pitch: { fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver avant la fin des coups. Il n’y a pas de chrono, prenez votre temps.', en: 'Cards with words or pictures, and hidden categories to find before the moves run out. There is no timer, so take your time.' },
