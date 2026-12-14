@@ -83,15 +83,19 @@ await share('Petits jeux, grands moments.', 'public/og-default.png');
 await share('Small games, big moments.', 'public/og-default-en.png');
 
 // 3. Logos (brand/logos): mascot, cup, gamer, and the two lockups with the name in outlines
-out('brand/logos/tikawa-mascotte.svg', mascot);
-out('brand/logos/tikawa-tasse.svg', cupOnly(mascot).replace('viewBox="0 0 256 256"', 'viewBox="28 46 226 226"'));
+// The volume mascot, as on the site. On light backgrounds the pale steam is darkened and its glow dropped (src/styles/global.css).
+const onLight = (svg) => svg.replace(/<path class="m-glow"[^>]*\/>\s*/, '').replace('stroke="#ffe3c4"', 'stroke="#9a4a2e"');
+const noSteam = (svg) => svg.replace(/<path class="m-(glow|vapor)"[^>]*\/>\s*/g, '');
+out('brand/logos/tikawa-mascotte.svg', onLight(volume));
+out('brand/logos/tikawa-tasse.svg', noSteam(volume).replace('viewBox="0 0 256 256"', 'viewBox="28 46 226 226"'));
 out('brand/logos/tikawa-games-mascotte.svg', gamer);
 function lockup(kind, dark) {
   const ink = dark ? C.cream : C.ink;
   const name = text(display, 'tikawa', 150, 300, 170, -0.045);
   const tag = text(body, kind === 'games' ? 'GAMES' : 'STUDIO', 30, 306, 228, 0.32);
   const W = Math.ceil(300 + Math.max(name.width, tag.width) + 40);
-  const mark = place(inner(kind === 'games' ? gamer : dark ? onDark(mascot) : mascot), 10, 0, 256);
+  const art = kind === 'games' ? gamer : volume;
+  const mark = place(inner(dark ? art : onLight(art)), 10, 0, 256);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 270" role="img" aria-label="Tikawa ${kind === 'games' ? 'Games' : 'Studio'}">${mark}<path d="${name.d}" fill="${ink}"/><path d="${tag.d}" fill="${ink}" fill-opacity=".65"/></svg>`;
 }
 for (const kind of ['studio', 'games']) {
