@@ -82,12 +82,11 @@ function share(tagline, file) {
 await share('Petits jeux, grands moments.', 'public/og-default.png');
 await share('Small games, big moments.', 'public/og-default-en.png');
 
-// 3. Logos (brand/logos): mascot, cup, gamer, and the two lockups with the name in outlines
+// 3. Logos (brand/logos): mascot (light and dark), gamer, and the two lockups with the name in outlines
 // The volume mascot, as on the site. On light backgrounds the pale steam is darkened and its glow dropped (src/styles/global.css).
 const onLight = (svg) => svg.replace(/<path class="m-glow"[^>]*\/>\s*/, '').replace('stroke="#ffe3c4"', 'stroke="#9a4a2e"');
-const noSteam = (svg) => svg.replace(/<path class="m-(glow|vapor)"[^>]*\/>\s*/g, '');
 out('brand/logos/tikawa-mascotte.svg', onLight(volume));
-out('brand/logos/tikawa-tasse.svg', noSteam(volume).replace('viewBox="0 0 256 256"', 'viewBox="28 46 226 226"'));
+out('brand/logos/tikawa-mascotte-sombre.svg', volume);
 out('brand/logos/tikawa-games-mascotte.svg', gamer);
 function lockup(kind, dark) {
   const ink = dark ? C.cream : C.ink;

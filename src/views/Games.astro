@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
 import GameCard from '../components/GameCard.astro';
 import { games } from '../data/games';
 import { paths, type Lang } from '../i18n/ui';
@@ -26,7 +27,7 @@ const c = {
 <Base lang={lang} title={c.title} description={c.description} altHref={paths.games[other]} current="games">
   <header class="page-head">
     <div class="decor" aria-hidden="true"></div>
-    <div class="wrap"><p class="eyebrow">{c.eyebrow}</p><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
+    <div class="wrap"><div class="page-head__brand"><Brand kind="games" size="lg" /></div><p class="eyebrow">{c.eyebrow}</p><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
   </header>
   <div class="wrap">
     <ul class="game-grid" role="list">
