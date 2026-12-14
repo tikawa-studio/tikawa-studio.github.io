@@ -374,6 +374,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 .page-head { padding-block: clamp(var(--space-7), 7vw, var(--space-9)) var(--space-6); position: relative; isolation: isolate; }
 .page-head h1 { font-size: var(--text-hero); max-width: 16ch; }
 .page-head .lead { margin-top: var(--space-5); }
+.page-head__brand { margin-bottom: var(--space-6); }
 
 /* Fiche d'un jeu */
 .game-hero {
