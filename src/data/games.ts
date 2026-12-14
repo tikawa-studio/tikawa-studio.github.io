@@ -81,15 +81,15 @@ export const games: Game[] = [
       { value: '4', label: { fr: 'variantes de règles', en: 'rule variants' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: { fr: 'Le jeu de pions et de cartes en équipe, pour une soirée tranquille ou un dimanche en famille.', en: 'The team game of pawns and cards, for a quiet evening or a Sunday with family.' },
+    short: { fr: 'Pions et cartes en équipe, pour un soir tranquille ou un dimanche en famille.', en: 'Pawns and cards in teams, for a quiet evening or a Sunday with family.' },
     intro: {
       fr: [
-        'Takitik est un jeu de pions et de cartes en équipe, de la famille des petits chevaux, comme le plateau en bois qu’on sort le soir. À quatre, vous jouez à deux contre deux : à votre tour, vous posez une carte et avancez un pion.',
+        'Takitik est un jeu de pions et de cartes en équipe, de la famille des petits chevaux, comme le plateau en bois qu’on sort en famille ou entre amis. À quatre, vous jouez à deux contre deux : à votre tour, vous posez une carte et avancez un pion.',
         'Vous gagnez quand les huit pions de votre équipe sont rentrés. Votre partenaire vous aide, et vous l’aidez.',
         'Après des dizaines de parties en famille, j’ai voulu que mes beaux-parents puissent jouer sans attendre des invités. Ce sont mes premiers testeurs.',
       ],
       en: [
-        'Takitik is a team game of pawns and cards, a cousin of the race-home board games, like the wooden board you get out in the evening. With four players it is two against two: on your turn, you play a card and move a pawn.',
+        'Takitik is a team game of pawns and cards, a cousin of the race-home board games, like the wooden board you get out with family or friends. With four players it is two against two: on your turn, you play a card and move a pawn.',
         'You win when your team’s eight pawns are home. Your partner helps you, and you help your partner.',
         'After dozens of games with the family, I wanted my in-laws to be able to play without waiting for guests. They are my first testers.',
       ],
@@ -182,16 +182,16 @@ export const games: Game[] = [
     shots: [
       { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main', en: 'The wooden board with the four players’ pawns and the cards in hand' } },
       { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
-      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : règles françaises, suisses ou allemandes, contre l’ordinateur, à plusieurs ou en réseau local', en: 'New game: French, Swiss or German rules, against the computer, several players or on the local network' } },
+      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : seul, à plusieurs ou en Wi-Fi, avec les règles françaises, suisses, allemandes ou une autre variante', en: 'New game: alone, together or over Wi-Fi, with French, Swiss, German or another variant' } },
       { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
       { file: '4_tour.png', alt: { fr: 'Le guide de la première partie explique le plateau pas à pas', en: 'The first-game guide explains the board step by step' } },
-      { file: '5_won.png', alt: { fr: 'Victoire de l’équipe et succès débloqué, sous les confettis', en: 'The team wins and unlocks an achievement, under the confetti' } },
+      { file: '5_won.png', alt: { fr: 'Victoire de l’équipe, avec les chiffres de la partie, sous les confettis', en: 'The team wins, with the figures of the game, under the confetti' } },
     ],
   },
   {
     slug: 'kategorik',
     name: 'Kategorik',
-    storeTitle: { fr: 'Kategorik : la patience des catégories', en: 'Kategorik: The Category Solitaire' },
+    storeTitle: { fr: 'Kategorik : le tour des mots', en: 'Kategorik: Around the Words' },
     kicker: { fr: 'Patience de mots et d’images', en: 'Word and picture solitaire' },
     tagline: { fr: 'Rangez les mots, trouvez les catégories', en: 'Sort the words, find the categories' },
     pitch: { fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver avant la fin des coups. Il n’y a pas de chrono, prenez votre temps.', en: 'Cards with words or pictures, and hidden categories to find before the moves run out. There is no timer, so take your time.' },
@@ -200,7 +200,7 @@ export const games: Game[] = [
       { value: '200+', label: { fr: 'catégories', en: 'categories' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
-    short: { fr: 'Une patience de mots et d’images à ranger par catégories, pour la pause café.', en: 'A word and picture solitaire where you sort cards into categories, made for a coffee break.' },
+    short: { fr: 'Patience de mots et d’images à ranger par catégories, pour un moment détente.', en: 'A word and picture solitaire: sort the cards into categories and unwind.' },
     intro: {
       fr: [
         'Kategorik est une patience avec des mots et des images. À vous de trouver ce qui va ensemble : des fromages, des capitales, des choses rouges.',
@@ -233,13 +233,13 @@ export const games: Game[] = [
         items: {
           fr: [
             'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
-            'Quatre thèmes d’affichage',
+            'Cinq thèmes d’affichage',
             'Des missions du jour, des succès et des avatars',
             'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc',
           ],
           en: [
             'A daily challenge: the same level for everyone, with a grid of your moves to share',
-            'Four display themes',
+            'Five display themes',
             'Daily missions, achievements and avatars',
             'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish',
           ],
@@ -276,7 +276,7 @@ export const games: Game[] = [
     // Screens drawn by the game itself (solitaire repository).
     shotsByLang: true,
     shots: [
-      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes en timbres avec des mots et des images, et la pioche en bas', en: 'The board: stamp-shaped cards with words and pictures, and the draw pile at the bottom' } },
+      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes avec des mots et des images, et la pioche en bas', en: 'The board: cards with words and pictures, and the draw pile at the bottom' } },
       { file: '2_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
       { file: '3_home.png', alt: { fr: 'L’accueil : une carte postale, les missions du jour et le bouton Jouer', en: 'The home screen: a postcard, the daily missions and the Play button' } },
       { file: '4_daily.png', alt: { fr: 'Le défi du jour, avec sa date et le nombre de catégories à trouver', en: 'The daily challenge, with its date and the number of categories to find' } },
@@ -382,7 +382,7 @@ export const games: Game[] = [
       modes: { fr: 'Parties courtes à un doigt, en portrait', en: 'Short one-finger runs, in portrait' },
       languages: { fr: 'Français, anglais', en: 'English, French' },
       rating: { fr: 'PEGI 3', en: 'PEGI 3' },
-      audience: { fr: '13 ans et plus', en: 'Ages 13 and up' },
+      audience: { fr: 'Tout public, enfants compris', en: 'All ages, children included' },
       platforms: { fr: 'Android (téléphone, tablette, pliable)', en: 'Android (phone, tablet, foldable)' },
       offline: { fr: 'Oui, sans compte', en: 'Yes, no account' },
       ads: { fr: 'Oui, surtout des vidéos facultatives contre des bonus', en: 'Yes, mostly optional videos for bonuses' },
@@ -403,7 +403,7 @@ export const games: Game[] = [
       { file: '2_worlds.jpg', alt: { fr: 'Aperçu des mondes, de la ferme à l’espace', en: 'Overview of the worlds, from the farm to space' } },
       { file: '3_map.jpg', alt: { fr: 'La carte des îles avec les animaux libérés dans chaque monde', en: 'The island map with the animals freed in each world' } },
       { file: '4_lava.jpg', alt: { fr: 'Le monde de lave et ses portes qui crachent du feu', en: 'The lava world and its fire-spitting gates' } },
-      { file: '5_shop.jpg', alt: { fr: 'La boutique des compagnons en petits cubes', en: 'The shop of cube-drawn companions' } },
+      { file: '5_shop.jpg', alt: { fr: 'La boutique : l’album des compagnons en petits cubes', en: 'The shop: the album of cube-drawn companions' } },
       { file: '6_wheel.jpg', alt: { fr: 'La roue de la chance et ses cadeaux du jour', en: 'The lucky wheel and its daily gifts' } },
     ],
   },
