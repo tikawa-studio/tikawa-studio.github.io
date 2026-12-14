@@ -182,7 +182,7 @@ export const games: Game[] = [
     shots: [
       { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main', en: 'The wooden board with the four players’ pawns and the cards in hand' } },
       { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
-      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : seul, à plusieurs ou en Wi-Fi, avec les règles françaises, suisses, allemandes ou le Toc français', en: 'New game: alone, together or over Wi-Fi, with French, Swiss, German or French Toc rules' } },
+      { file: '3_rules.png', alt: { fr: 'Nouvelle partie : seul, à plusieurs ou en Wi-Fi, avec les règles françaises, suisses, allemandes ou une autre variante', en: 'New game: alone, together or over Wi-Fi, with French, Swiss, German or another variant' } },
       { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
       { file: '4_tour.png', alt: { fr: 'Le guide de la première partie explique le plateau pas à pas', en: 'The first-game guide explains the board step by step' } },
       { file: '5_won.png', alt: { fr: 'Victoire de l’équipe, avec les chiffres de la partie, sous les confettis', en: 'The team wins, with the figures of the game, under the confetti' } },
