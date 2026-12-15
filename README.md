@@ -19,7 +19,7 @@ En local, Astro 7 lance `astro dev` en arrière-plan quand il n'a pas de termina
 ## Où sont les choses
 
 - `src/data/games.ts` : les jeux (textes FR/EN, fiche, captures). Pour publier un jeu, remplir `storeUrls` : les boutons « Bientôt » deviennent des liens.
-- `src/data/site.ts` : identité de l'éditeur et e-mail de contact des mentions légales. Le statut indique « Immatriculation en cours » : le remplacer par le SIRET une fois reçu, en français et en anglais.
+- `src/data/site.ts` : identité de l'éditeur et e-mail de contact des mentions légales. Le statut indique l'EI et le SIRET, en français et en anglais.
 - `src/assets/games/<jeu>/` : icône, bannière (`feature.png`) et captures. Astro les convertit en AVIF/WebP.
 - `src/styles/tokens.css` : jetons du design system Nuit Torréfiée, en sombre et en clair ; `src/styles/global.css` : composants, qui n'utilisent que ces jetons.
 - `src/assets/brand/mascot-gamer.svg` : la mascotte gamer, marque de Tikawa Games. Les autres expressions sont dans `brand/mascotte/`.

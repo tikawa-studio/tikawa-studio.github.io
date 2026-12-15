@@ -7,10 +7,10 @@ export const site = {
   url: 'https://tikawa-studio.fr',
   contactEmail: 'contact@tikawa-studio.fr',
   publisher: {
-    name: 'Corentin Clouet',
-    /** Legal status and registration (SIRET once received), in each language. */
-    status: { fr: 'Immatriculation en cours', en: 'Registration in progress' },
-    address: 'Loire-Atlantique (44), France',
+    name: 'Corentin Clouet, EI',
+    /** Legal status and registration (SIRET), in each language. */
+    status: { fr: 'Entrepreneur individuel (EI), SIRET 133 842 955 00014', en: 'Sole proprietor (EI), SIRET 133 842 955 00014' },
+    address: '2B le Blordrais, 44260 Malville, France',
     director: 'Corentin Clouet',
   },
   host: {
