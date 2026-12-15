@@ -1,0 +1,27 @@
+---
+// Automatic carousel: the slides (<li>) scroll by themselves, and the list is
+// drawn twice so the loop has no seam. Paused on hover/focus or with the button.
+import type { Lang } from '../i18n/ui';
+interface Props { label: string; count: number; lang: Lang; labelledby?: string; }
+const { label, count, lang, labelledby } = Astro.props;
+const t = lang === 'fr' ? { pause: 'Mettre en pause le défilement', play: 'Relancer le défilement' } : { pause: 'Pause the scrolling', play: 'Resume the scrolling' };
+---
+<div class="reel" data-reel data-pause={t.pause} data-play={t.play}>
+  <div class="reel__track" style={`--slides:${count}`}>
+    <ul class="reel__group" role="list" aria-label={labelledby ? undefined : label} aria-labelledby={labelledby}><slot /></ul>
+    <ul class="reel__group" role="list" aria-hidden="true" inert><slot /></ul>
+  </div>
+  <button type="button" class="reel__toggle" aria-pressed="false" aria-label={t.pause}>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((el) => {
+    const b = el.querySelector<HTMLButtonElement>('.reel__toggle')!;
+    b.addEventListener('click', () => {
+      const paused = el.classList.toggle('is-paused');
+      b.setAttribute('aria-pressed', String(paused));
+      b.setAttribute('aria-label', paused ? el.dataset.play! : el.dataset.pause!);
+    });
+  });
+</script>

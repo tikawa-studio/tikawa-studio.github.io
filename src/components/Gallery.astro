@@ -1,19 +1,16 @@
 ---
 import Device from './Device.astro';
+import Reel from './Reel.astro';
 import { shot, type Game } from '../data/games';
 import type { Lang } from '../i18n/ui';
 interface Props { game: Game; lang: Lang; }
 const { game: g, lang } = Astro.props;
 const label = lang === 'fr' ? `Captures de ${g.name}` : `${g.name} screenshots`;
-const hint = lang === 'fr'
-  ? 'Faites défiler sur le côté, ou sélectionnez la galerie puis utilisez les flèches du clavier.'
-  : 'Scroll sideways, or select the gallery and use the arrow keys.';
 const kind = g.orientation === 'landscape' ? 'tablet' : 'phone';
 ---
 <section class="gallery" aria-labelledby={`gallery-${g.slug}`}>
   <h2 id={`gallery-${g.slug}`} class="sr-only">{label}</h2>
-  <ul class="reel" role="list" tabindex="0" aria-label={label} aria-describedby={`hint-${g.slug}`}>
-    {g.shots.map((s) => <li><Device src={shot(g, s, lang)} alt={s.alt[lang]} kind={kind} /></li>)}
-  </ul>
-  <p id={`hint-${g.slug}`} class="reel-hint">{hint}</p>
+  <Reel label={label} count={g.shots.length} lang={lang}>
+    {g.shots.map((s) => <li><Device src={shot(g, s, lang)} alt={s.alt[lang]} kind={kind} eager /></li>)}
+  </Reel>
 </section>
