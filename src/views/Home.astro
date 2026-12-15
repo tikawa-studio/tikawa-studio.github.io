@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
 import Device from '../components/Device.astro';
+import Reel from '../components/Reel.astro';
 import { games, icon, shot, findGame } from '../data/games';
 import { paths, gamePath, type Lang } from '../i18n/ui';
 import { site, socials } from '../data/site';
@@ -29,7 +30,6 @@ const c = {
     see: 'Découvrir',
     reelTitle: 'Les jeux en images',
     reelLead: 'Des écrans des jeux, sur téléphone et sur tablette.',
-    reelHint: 'Faites défiler sur le côté pour voir les captures.',
     storyEyebrow: 'Mon histoire',
     storyTitle: 'Tout est parti d’un café.',
     story: ['Je développe des applications mobiles, c’est mon métier, et je voulais apprendre à faire des jeux simples et amusants. Un jour, autour d’un café, mes collègues et moi avons décidé de créer chacun notre micro-entreprise.', 'La mienne s’appelle Tikawa. Quand je propose un café à mes collègues, je dis « P’tit kawa ? », et le nom est venu de là. D’où la mascotte, une tasse de café à moustache.'],
@@ -60,7 +60,6 @@ const c = {
     see: 'Discover',
     reelTitle: 'The games in pictures',
     reelLead: 'Screens from the games, on phone and tablet.',
-    reelHint: 'Scroll sideways to see the screenshots.',
     storyEyebrow: 'My story',
     storyTitle: 'It all started over coffee.',
     story: ['I develop mobile apps for a living, and I wanted to learn to make simple, fun games. One day, over coffee, my colleagues and I decided that each of us would set up our own small business.', 'Mine is called Tikawa. When I offer my colleagues a coffee, I ask “P’tit kawa?”, French slang for “fancy a quick coffee?”, and that is where the name comes from. Hence the mascot, a coffee cup with a moustache.'],
@@ -176,12 +175,11 @@ const org = {
         <p class="lead">{c.reelLead}</p>
       </div>
     </div>
-    <ul class="reel" role="list" tabindex="0" aria-labelledby="reel-title" aria-describedby="reel-hint">
+    <Reel label={c.reelTitle} labelledby="reel-title" count={reel.length} lang={lang}>
       {reel.map(({ g, s }) => (
-        <li><Device src={shot(g, s, lang)} alt={`${g.name} : ${s.alt[lang]}`} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} /></li>
+        <li><Device src={shot(g, s, lang)} alt={`${g.name} : ${s.alt[lang]}`} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} eager /></li>
       ))}
-    </ul>
-    <p id="reel-hint" class="reel-hint">{c.reelHint}</p>
+    </Reel>
   </section>
 
   <section class="section" aria-labelledby="story-title">
@@ -219,7 +217,7 @@ const org = {
     <div class="wrap">
       <div class="cta reveal">
         <div><h2 id="cta-title">{c.ctaTitle}</h2><p>{c.ctaText}</p></div>
-        <a class="btn btn-lg" href={paths.contact[lang]}>{c.ctaBtn}</a>
+        <a class="btn btn-lg btn-primary" href={paths.contact[lang]}>{c.ctaBtn}</a>
         <Mascot />
       </div>
     </div>

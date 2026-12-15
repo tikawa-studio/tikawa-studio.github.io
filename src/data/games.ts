@@ -401,7 +401,7 @@ export const games: Game[] = [
     shots: [
       { file: '1_rescue.jpg', alt: { fr: 'Le cochon volant fonce dans une cage pour libérer un compagnon', en: 'The flying pig rushes into a cage to free a companion' } },
       { file: '2_worlds.jpg', alt: { fr: 'Aperçu des mondes, de la ferme à l’espace', en: 'Overview of the worlds, from the farm to space' } },
-      { file: '3_map.jpg', alt: { fr: 'La carte des îles avec les animaux libérés dans chaque monde', en: 'The island map with the animals freed in each world' } },
+      { file: '3_list.jpg', alt: { fr: 'La boutique en liste : chaque compagnon avec son nom et son bouton Choisir', en: 'The shop as a list: each companion with its name and a Choose button' } },
       { file: '4_lava.jpg', alt: { fr: 'Le monde de lave et ses portes qui crachent du feu', en: 'The lava world and its fire-spitting gates' } },
       { file: '5_shop.jpg', alt: { fr: 'La boutique : l’album des compagnons en petits cubes', en: 'The shop: the album of cube-drawn companions' } },
       { file: '6_wheel.jpg', alt: { fr: 'La roue de la chance et ses cadeaux du jour', en: 'The lucky wheel and its daily gifts' } },
