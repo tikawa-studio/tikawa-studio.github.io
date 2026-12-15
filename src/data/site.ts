@@ -10,7 +10,7 @@ export const site = {
     name: 'Corentin Clouet, EI',
     /** Legal status and registration (SIRET), in each language. */
     status: { fr: 'Entrepreneur individuel (EI), SIRET 133 842 955 00014', en: 'Sole proprietor (EI), SIRET 133 842 955 00014' },
-    address: 'Loire-Atlantique (44), France',
+    address: '2B le Blordrais, 44260 Malville, France',
     director: 'Corentin Clouet',
   },
   host: {
