@@ -224,8 +224,8 @@ export const games: Game[] = [
       {
         title: { fr: 'Des mots et des images', en: 'Words and pictures' },
         items: {
-          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 200 catégories, dont certaines propres à la France et à la Suisse', '300 niveaux dans les 9 langues, plus 30 pour la France et 30 pour la Suisse', 'Chaque niveau peut se finir avec les coups donnés'],
-          en: ['Cards with a word, a picture, or both', 'More than 200 categories, some of them made for France and Switzerland', '300 levels in the 9 languages, plus 30 for France and 30 for Switzerland', 'Every level can be finished with the moves given'],
+          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 200 catégories, dont certaines écrites pour un seul pays', '300 niveaux dans les 9 langues, plus des voyages dans 16 pays, de 30 niveaux chacun', 'Chaque niveau peut se finir avec les coups donnés'],
+          en: ['Cards with a word, a picture, or both', 'More than 200 categories, some of them written for a single country', '300 levels in the 9 languages, plus trips to 16 countries with 30 levels each', 'Every level can be finished with the moves given'],
         },
       },
       {
@@ -233,13 +233,13 @@ export const games: Game[] = [
         items: {
           fr: [
             'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
-            'Cinq thèmes d’affichage',
+            'Six thèmes d’affichage',
             'Des missions du jour, des succès et des avatars',
             'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc',
           ],
           en: [
             'A daily challenge: the same level for everyone, with a grid of your moves to share',
-            'Five display themes',
+            'Six display themes',
             'Daily missions, achievements and avatars',
             'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish',
           ],
@@ -267,7 +267,7 @@ export const games: Game[] = [
     },
     status: { fr: 'En préparation', en: 'In the works' },
     storeUrls: { play: null, appStore: null },
-    privacyUrl: null,
+    privacyUrl: 'https://tikawa-studio.fr/legal/kategorik/',
     dataSafety: {
       fr: 'Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Au premier lancement, le jeu demande le mois et l’année de naissance et ne garde que la tranche d’âge. Les publicités (Google AdMob) peuvent utiliser l’adresse IP et des informations sur l’appareil, et l’identifiant publicitaire seulement avec votre accord, à partir de 16 ans.',
       en: 'The studio collects no data: no account, everything stays on your phone. At first launch, the game asks for your month and year of birth and keeps only the age range. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16.',
