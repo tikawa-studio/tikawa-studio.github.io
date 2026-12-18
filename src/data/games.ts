@@ -197,7 +197,7 @@ export const games: Game[] = [
     pitch: { fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver avant la fin des coups. Il n’y a pas de chrono, prenez votre temps.', en: 'Cards with words or pictures, and hidden categories to find before the moves run out. There is no timer, so take your time.' },
     stats: [
       { value: '300', label: { fr: 'niveaux', en: 'levels' } },
-      { value: '200+', label: { fr: 'catégories', en: 'categories' } },
+      { value: '380+', label: { fr: 'catégories', en: 'categories' } },
       { value: '9', label: { fr: 'langues', en: 'languages' } },
     ],
     short: { fr: 'Patience de mots et d’images à ranger par catégories, pour un moment détente.', en: 'A word and picture solitaire: sort the cards into categories and unwind.' },
@@ -224,8 +224,8 @@ export const games: Game[] = [
       {
         title: { fr: 'Des mots et des images', en: 'Words and pictures' },
         items: {
-          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 200 catégories, dont certaines écrites pour un seul pays', '300 niveaux dans les 9 langues, plus des voyages dans 16 pays, de 30 niveaux chacun', 'Chaque niveau peut se finir avec les coups donnés'],
-          en: ['Cards with a word, a picture, or both', 'More than 200 categories, some of them written for a single country', '300 levels in the 9 languages, plus trips to 16 countries with 30 levels each', 'Every level can be finished with the moves given'],
+          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 380 catégories, dont certaines écrites pour un seul pays', '300 niveaux dans les 9 langues, plus des voyages dans 16 pays, de 30 niveaux chacun', 'Chaque niveau peut se finir avec les coups donnés'],
+          en: ['Cards with a word, a picture, or both', 'More than 380 categories, some of them written for a single country', '300 levels in the 9 languages, plus trips to 16 countries with 30 levels each', 'Every level can be finished with the moves given'],
         },
       },
       {
