@@ -297,12 +297,12 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 
 /* Carrousel automatique (accueil et fiches) */
 .reel { position: relative; overflow: hidden; padding: var(--space-5) 0 var(--space-6); }
-.reel__track { display: flex; width: max-content; animation: reel-scroll calc(var(--slides) * 5s) linear infinite; }
+.reel__track { display: flex; width: max-content; animation: reel-scroll calc(var(--slides, 6) * 5s) linear infinite; }
 .reel__group { display: flex; gap: var(--space-5); padding: 0 var(--space-5) 0 0; margin: 0; list-style: none; }
 .reel__group > li { flex: none; }
 .reel .phone { width: clamp(180px, 22vw, 250px); }
 .reel .tablet { width: clamp(300px, 46vw, 560px); }
-.reel:hover .reel__track, .reel:focus-within .reel__track, .reel.is-paused .reel__track { animation-play-state: paused; }
+.reel__track:hover, .reel__track:focus-within, .reel.is-paused .reel__track { animation-play-state: paused; }
 @keyframes reel-scroll { to { transform: translateX(-50%); } }
 .reel__toggle { position: absolute; right: var(--space-4); bottom: var(--space-2); display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: var(--ink); background: var(--surface); border: var(--border-w) solid var(--border-c); cursor: pointer; }
 .reel__toggle svg { fill: currentColor; }

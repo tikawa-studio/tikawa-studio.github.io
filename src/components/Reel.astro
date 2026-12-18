@@ -6,8 +6,8 @@ interface Props { label: string; count: number; lang: Lang; labelledby?: string;
 const { label, count, lang, labelledby } = Astro.props;
 const t = lang === 'fr' ? { pause: 'Mettre en pause le défilement', play: 'Relancer le défilement' } : { pause: 'Pause the scrolling', play: 'Resume the scrolling' };
 ---
-<div class="reel" data-reel data-pause={t.pause} data-play={t.play}>
-  <div class="reel__track" style={`--slides:${count}`}>
+<div class="reel" data-reel data-pause={t.pause} data-play={t.play} data-slides={count}>
+  <div class="reel__track">
     <ul class="reel__group" role="list" aria-label={labelledby ? undefined : label} aria-labelledby={labelledby}><slot /></ul>
     <ul class="reel__group" role="list" aria-hidden="true" inert><slot /></ul>
   </div>
@@ -18,6 +18,8 @@ const t = lang === 'fr' ? { pause: 'Mettre en pause le défilement', play: 'Rela
 <script>
   document.querySelectorAll<HTMLElement>('[data-reel]').forEach((el) => {
     const b = el.querySelector<HTMLButtonElement>('.reel__toggle')!;
+    // The CSP blocks style="" attributes; setting it from a script is allowed.
+    el.querySelector<HTMLElement>('.reel__track')!.style.setProperty('--slides', el.dataset.slides!);
     b.addEventListener('click', () => {
       const paused = el.classList.toggle('is-paused');
       b.setAttribute('aria-pressed', String(paused));
