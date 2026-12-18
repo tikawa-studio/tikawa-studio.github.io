@@ -273,14 +273,16 @@ export const games: Game[] = [
       en: 'The studio collects no data: no account, everything stays on your phone. At first launch, the game asks for your month and year of birth and keeps only the age range. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16.',
     },
     orientation: 'portrait',
-    // Screens drawn by the game itself (solitaire repository).
+    // Screens cut out of the App Store pictures that the game draws itself (solitaire: tools/store/screenshots.tscn, --store=ios).
     shotsByLang: true,
     shots: [
       { file: '1_board.png', alt: { fr: 'Le plateau : des cartes avec des mots et des images, et la pioche en bas', en: 'The board: cards with words and pictures, and the draw pile at the bottom' } },
-      { file: '2_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
-      { file: '3_home.png', alt: { fr: 'L’accueil : une carte postale, les missions du jour et le bouton Jouer', en: 'The home screen: a postcard, the daily missions and the Play button' } },
-      { file: '4_daily.png', alt: { fr: 'Le défi du jour, avec sa date et le nombre de catégories à trouver', en: 'The daily challenge, with its date and the number of categories to find' } },
-      { file: '5_rules.png', alt: { fr: 'Les règles du jeu, avec chaque sorte de carte dessinée', en: 'The rules of the game, with each kind of card drawn' } },
+      { file: '2_home.png', alt: { fr: 'L’accueil : le paysage du pays, le bouton Jouer et les missions du jour', en: 'The home screen: the country’s landscape, the Play button and the daily missions' } },
+      { file: '3_trips.png', alt: { fr: 'Les voyages : un pays par carte, avec ses niveaux et ses timbres à gagner', en: 'The trips: one country per card, with its levels and stamps to earn' } },
+      { file: '4_won.png', alt: { fr: 'Un niveau gagné : trois étoiles, les coups joués et les pièces reçues', en: 'A level won: three stars, the moves played and the coins earned' } },
+      { file: '5_daily.png', alt: { fr: 'Le défi du jour réussi, avec la grille des coups à partager', en: 'The daily challenge completed, with the grid of moves to share' } },
+      { file: '6_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
+      { file: '7_rules.png', alt: { fr: 'Les règles du jeu, avec chaque sorte de carte dessinée', en: 'The rules of the game, with each kind of card drawn' } },
     ],
   },
   {
