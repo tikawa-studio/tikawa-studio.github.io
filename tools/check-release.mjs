@@ -11,8 +11,11 @@ function walk(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) walk(path);
-    else if (path.endsWith('.html') && readFileSync(path, 'utf8').includes(PLACEHOLDER)) {
-      problems.push(`« ${PLACEHOLDER} » reste dans ${path}`);
+    else if (path.endsWith('.html')) {
+      const html = readFileSync(path, 'utf8');
+      if (html.includes(PLACEHOLDER)) problems.push(`« ${PLACEHOLDER} » reste dans ${path}`);
+      // The CSP silently drops style="" attributes in production (not in dev).
+      if (/<[^>]*\sstyle=/.test(html)) problems.push(`attribut style="" bloqué par la CSP dans ${path}`);
     }
   }
 }
@@ -27,7 +30,7 @@ else {
 
 if (problems.length) {
   console.error('Site non publiable :\n- ' + problems.join('\n- '));
-  console.error('Compléter src/data/site.ts (identité de l’éditeur, e-mail de contact).');
+  if (problems.some((p) => p.includes(PLACEHOLDER))) console.error('Mentions à compléter : src/data/site.ts (identité de l’éditeur, e-mail de contact).');
   process.exit(1);
 }
-console.log('Site publiable : aucune mention à compléter.');
+console.log('Site publiable : aucune mention à compléter, aucun style bloqué.');
