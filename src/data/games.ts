@@ -197,8 +197,8 @@ export const games: Game[] = [
     pitch: { fr: 'Des cartes avec des mots ou des images, et des catégories cachées à retrouver avant la fin des coups. Il n’y a pas de chrono, prenez votre temps.', en: 'Cards with words or pictures, and hidden categories to find before the moves run out. There is no timer, so take your time.' },
     stats: [
       { value: '300', label: { fr: 'niveaux', en: 'levels' } },
-      { value: '380+', label: { fr: 'catégories', en: 'categories' } },
-      { value: '9', label: { fr: 'langues', en: 'languages' } },
+      { value: '400+', label: { fr: 'catégories', en: 'categories' } },
+      { value: '12', label: { fr: 'langues', en: 'languages' } },
     ],
     short: { fr: 'Patience de mots et d’images à ranger par catégories, pour un moment détente.', en: 'A word and picture solitaire: sort the cards into categories and unwind.' },
     intro: {
@@ -224,8 +224,8 @@ export const games: Game[] = [
       {
         title: { fr: 'Des mots et des images', en: 'Words and pictures' },
         items: {
-          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 380 catégories, dont certaines écrites pour un seul pays', '300 niveaux dans les 9 langues, plus des voyages dans 16 pays, de 30 niveaux chacun', 'Chaque niveau peut se finir avec les coups donnés'],
-          en: ['Cards with a word, a picture, or both', 'More than 380 categories, some of them written for a single country', '300 levels in the 9 languages, plus trips to 16 countries with 30 levels each', 'Every level can be finished with the moves given'],
+          fr: ['Des cartes avec un mot, une image, ou les deux', 'Plus de 400 catégories, dont certaines écrites pour un seul pays', '300 niveaux dans les 12 langues, plus des voyages dans 19 pays, de 30 niveaux chacun', 'Chaque niveau peut se finir avec les coups donnés'],
+          en: ['Cards with a word, a picture, or both', 'More than 400 categories, some of them written for a single country', '300 levels in the 12 languages, plus trips to 19 countries with 30 levels each', 'Every level can be finished with the moves given'],
         },
       },
       {
@@ -235,22 +235,22 @@ export const games: Game[] = [
             'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
             'Six thèmes d’affichage',
             'Des missions du jour, des succès et des avatars',
-            'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc',
+            'Douze langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc, japonais, coréen et chinois',
           ],
           en: [
             'A daily challenge: the same level for everyone, with a grid of your moves to share',
             'Six display themes',
             'Daily missions, achievements and avatars',
-            'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish',
+            'Twelve languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish, Japanese, Korean and Chinese',
           ],
         },
       },
     ],
     closing: { fr: 'Kategorik est gratuit. La publicité passe entre les niveaux, jamais au milieu, et un achat unique la retire (proposé à partir de 16 ans). Il n’y a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.', en: 'Kategorik is free. Ads show between levels, never in the middle of one, and a one-time purchase removes them (offered from age 16). There is no account and no server: your settings and your games stay on your phone.' },
-    whatsNew: { fr: 'Je prépare la sortie. Les 300 niveaux, le défi du jour et les neuf langues sont déjà là.', en: 'I am getting the release ready. The 300 levels, the daily challenge and the nine languages are already in.' },
+    whatsNew: { fr: 'Je prépare la sortie. Les 300 niveaux, le défi du jour et les douze langues sont déjà là.', en: 'I am getting the release ready. The 300 levels, the daily challenge and the twelve languages are already in.' },
     highlights: {
-      fr: ['Sans chrono', 'Gros caractères', '9 langues'],
-      en: ['No timer', 'Large print', '9 languages'],
+      fr: ['Sans chrono', 'Gros caractères', '12 langues'],
+      en: ['No timer', 'Large print', '12 languages'],
     },
     facts: {
       genre: { fr: 'Jeu de cartes, patience', en: 'Card game, solitaire' },
