@@ -235,13 +235,13 @@ export const games: Game[] = [
         items: {
           fr: [
             'Un défi du jour : le même niveau pour tout le monde, avec une grille de vos coups à partager',
-            'Six thèmes d’affichage',
+            'Sept thèmes d’affichage',
             'Des missions du jour, des succès et des avatars',
             'Douze langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc, japonais, coréen et chinois',
           ],
           en: [
             'A daily challenge: the same level for everyone, with a grid of your moves to share',
-            'Six display themes',
+            'Seven display themes',
             'Daily missions, achievements and avatars',
             'Twelve languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish, Japanese, Korean and Chinese',
           ],
@@ -258,7 +258,7 @@ export const games: Game[] = [
       genre: { fr: 'Jeu de cartes, patience', en: 'Card game, solitaire' },
       players: { fr: '1 joueur', en: 'Single player' },
       modes: { fr: 'Niveaux et défi du jour', en: 'Levels and daily challenge' },
-      languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish' },
+      languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc, japonais, coréen, chinois', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish, Japanese, Korean, Chinese' },
       rating: { fr: 'Classification en cours', en: 'Rating pending' },
       audience: { fr: 'Adultes, en solo ou en famille', en: 'Adults, solo or with family' },
       platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
@@ -275,13 +275,13 @@ export const games: Game[] = [
       en: 'The studio collects no data: no account, everything stays on your phone. At first launch, the game asks for your month and year of birth and keeps only the age range. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16.',
     },
     orientation: 'portrait',
-    // Screens cut out of the App Store pictures that the game draws itself (solitaire: tools/store/screenshots.tscn, --store=ios).
+    // Screens drawn by the game itself (see the README).
     shotsByLang: true,
     shots: [
-      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes avec des mots et des images, et la pioche en bas', en: 'The board: cards with words and pictures, and the draw pile at the bottom' } },
+      { file: '1_board.png', alt: { fr: 'Le plateau : des cartes avec des mots et des images, et en bas la pioche avec les trois dernières cartes tirées', en: 'The board: cards with words and pictures, and at the bottom the draw pile with the last three cards drawn' } },
       { file: '2_home.png', alt: { fr: 'L’accueil : le paysage du pays, le bouton Jouer et les missions du jour', en: 'The home screen: the country’s landscape, the Play button and the daily missions' } },
       { file: '3_trips.png', alt: { fr: 'Les voyages : un pays par carte, avec ses niveaux et ses timbres à gagner', en: 'The trips: one country per card, with its levels and stamps to earn' } },
-      { file: '4_won.png', alt: { fr: 'Un niveau gagné : trois étoiles, les coups joués et les pièces reçues', en: 'A level won: three stars, the moves played and the coins earned' } },
+      { file: '4_won.png', alt: { fr: 'Un niveau gagné : le paysage tamponné, trois étoiles, les coups joués et les pièces reçues', en: 'A level won: the postmarked landscape, three stars, the moves played and the coins earned' } },
       { file: '5_daily.png', alt: { fr: 'Le défi du jour réussi, avec la grille des coups à partager', en: 'The daily challenge completed, with the grid of moves to share' } },
       { file: '6_large.png', alt: { fr: 'La « Grande taille » : trois colonnes de grandes cartes', en: 'The “Large size”: three columns of big cards' } },
       { file: '7_rules.png', alt: { fr: 'Les règles du jeu, avec chaque sorte de carte dessinée', en: 'The rules of the game, with each kind of card drawn' } },
