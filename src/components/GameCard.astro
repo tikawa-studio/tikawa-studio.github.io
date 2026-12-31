@@ -13,7 +13,7 @@ const t = ui[lang];
   <div class="card__body">
     <div class="card__head">
       <Image src={icon(g)} alt="" width={160} height={160} class="card__icon" loading={eager ? 'eager' : 'lazy'} />
-      <H class="card__title"><a href={gamePath(lang, g.slug)}>{g.name}</a></H>
+      <H class="card__title"><a href={gamePath(lang, g.slug)}>{g.name[lang]}</a></H>
     </div>
     <p class="card__tagline">{g.tagline[lang]}</p>
     <p class="card__short">{g.short[lang]}</p>

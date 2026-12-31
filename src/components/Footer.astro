@@ -18,7 +18,7 @@ const t = ui[lang];
       </div>
       <nav aria-labelledby="footer-games">
         <h2 id="footer-games">{t.nav.games}</h2>
-        <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>)}</ul>
+        <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name[lang]}</a></li>)}</ul>
       </nav>
       <nav aria-labelledby="footer-studio">
         <h2 id="footer-studio">{t.footerNav}</h2>

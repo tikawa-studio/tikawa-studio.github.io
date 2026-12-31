@@ -56,7 +56,7 @@ const og = await getImage({ src: feature(g, lang), format: 'png', width: 1024 })
 const iconPng = await getImage({ src: icon(g), format: 'png', width: 512 });
 const ld = [
   {
-    '@context': 'https://schema.org', '@type': ['VideoGame', 'SoftwareApplication'], name: g.name,
+    '@context': 'https://schema.org', '@type': ['VideoGame', 'SoftwareApplication'], name: g.name[lang],
     alternateName: g.storeTitle[lang], description: g.short[lang], url: new URL(gamePath(lang, g.slug), site.url).href,
     image: new URL(iconPng.src, site.url).href, genre: f.genre[lang], applicationCategory: 'GameApplication',
     operatingSystem: f.platforms[lang], inLanguage: lang, softwareVersion: f.version,
@@ -68,7 +68,7 @@ const ld = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: L.home, item: new URL(paths.home[lang], site.url).href },
       { '@type': 'ListItem', position: 2, name: t.nav.games, item: new URL(paths.games[lang], site.url).href },
-      { '@type': 'ListItem', position: 3, name: g.name, item: new URL(gamePath(lang, g.slug), site.url).href },
+      { '@type': 'ListItem', position: 3, name: g.name[lang], item: new URL(gamePath(lang, g.slug), site.url).href },
     ],
   },
 ];
@@ -82,13 +82,13 @@ const ld = [
           <ol>
             <li><a href={paths.home[lang]}>{L.home}</a></li>
             <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
-            <li><span aria-current="page">{g.name}</span></li>
+            <li><span aria-current="page">{g.name[lang]}</span></li>
           </ol>
         </nav>
         <div class="game-hero__id">
-          <Image src={icon(g)} alt={lang === 'fr' ? `Icône de ${g.name}` : `${g.name} icon`} width={256} height={256} class="game-hero__icon" loading="eager" />
+          <Image src={icon(g)} alt={lang === 'fr' ? `Icône de ${g.name[lang]}` : `${g.name[lang]} icon`} width={256} height={256} class="game-hero__icon" loading="eager" />
           <div>
-            <h1 id="game-title">{g.name}</h1>
+            <h1 id="game-title">{g.name[lang]}</h1>
             <p class="game-hero__store">{g.kicker[lang]} · {L.dev}</p>
           </div>
         </div>
@@ -127,7 +127,7 @@ const ld = [
             ))}
           </ul>
           <p>{g.closing[lang]}</p>
-          {howTos[g.slug] && <p><a class="btn" href={howToPath(lang, g.slug)}>{t.howTo} {g.name}<span aria-hidden="true"> →</span></a></p>}
+          {howTos[g.slug] && <p><a class="btn" href={howToPath(lang, g.slug)}>{t.howTo} {g.name[lang]}<span aria-hidden="true"> →</span></a></p>}
         </section>
         <section class="news" aria-labelledby="news">
           <h2 id="news">{L.news}</h2>
@@ -146,7 +146,7 @@ const ld = [
           <h2 id="safety">{L.safety}</h2>
           <p>{g.dataSafety[lang]}</p>
           <p>{g.privacyUrl
-            ? <a href={g.privacyUrl} rel="noopener">{L.policy}<span class="sr-only"> ({g.name})</span></a>
+            ? <a href={g.privacyUrl} rel="noopener">{L.policy}<span class="sr-only"> ({g.name[lang]})</span></a>
             : <span class="muted">{L.policySoon}</span>}</p>
         </section>
         <section class="panel" aria-labelledby="support">

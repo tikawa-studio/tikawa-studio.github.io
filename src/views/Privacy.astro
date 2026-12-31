@@ -61,7 +61,7 @@ if (analyticsToken) {
       <p><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">{c.gh}</a></p>
       <h2>{c.gamesTitle}</h2>
       <p>{c.gamesText}</p>
-      <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>)}</ul>
+      <ul>{games.map((g) => <li><a href={gamePath(lang, g.slug)}>{g.name[lang]}</a></li>)}</ul>
     </div>
   </div>
 </Base>

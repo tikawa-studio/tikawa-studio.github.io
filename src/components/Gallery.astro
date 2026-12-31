@@ -5,7 +5,7 @@ import { shot, type Game } from '../data/games';
 import type { Lang } from '../i18n/ui';
 interface Props { game: Game; lang: Lang; }
 const { game: g, lang } = Astro.props;
-const label = lang === 'fr' ? `Captures de ${g.name}` : `${g.name} screenshots`;
+const label = lang === 'fr' ? `Captures de ${g.name[lang]}` : `${g.name[lang]} screenshots`;
 const kind = g.orientation === 'landscape' ? 'tablet' : 'phone';
 ---
 <section class="gallery" aria-labelledby={`gallery-${g.slug}`}>

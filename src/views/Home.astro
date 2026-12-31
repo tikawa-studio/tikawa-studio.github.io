@@ -14,7 +14,7 @@ const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const c = {
   fr: {
     title: 'Tikawa Studio',
-    description: 'Des petits jeux mobiles pour souffler, seul ou en famille : Takitik, Kategorik, Wild Wings, puis Fish & Chill. Faits en France par Tikawa.',
+    description: 'Des petits jeux mobiles pour souffler, seul ou en famille : Takitik, Kategorik, Wild Wings, Yams Tikawa, puis Fish & Chill. Faits en France par Tikawa.',
     eyebrow: 'Studio indépendant de jeux mobiles',
     h1: ['Petits jeux,', 'grands moments.'],
     lead: 'Ici Tikawa. Je crée des petits jeux mobiles pour des moments détente et chill ! Takitik arrive en premier.',
@@ -26,7 +26,7 @@ const c = {
     marquee: ['Un café, une partie !', 'Pause café', 'Canapé du soir', 'Dans le train', 'Dimanche en famille', 'Gratuit, sans abonnement', 'Fait en France'],
     gamesEyebrow: 'Les jeux',
     gamesTitle: 'Takitik ouvre la marche.',
-    gamesLead: 'Takitik est un jeu de pions et de cartes en équipe. Kategorik est une patience de mots et d’images, Wild Wings un jeu d’arcade à un doigt. Fish & Chill, mon jeu de pêche, viendra plus tard.',
+    gamesLead: 'Takitik est un jeu de pions et de cartes en équipe. Kategorik est une patience de mots et d’images, Wild Wings un jeu d’arcade à un doigt, et Yams Tikawa le yams classique avec des casse-têtes. Fish & Chill, mon jeu de pêche, viendra plus tard.',
     see: 'Découvrir',
     reelTitle: 'Les jeux en images',
     reelLead: 'Des écrans des jeux, sur téléphone et sur tablette.',
@@ -44,7 +44,7 @@ const c = {
   },
   en: {
     title: 'Tikawa Studio',
-    description: 'Small mobile games for a breather, on your own or with family: Takitik, Kategorik, Wild Wings, then Fish & Chill. Made in France by Tikawa.',
+    description: 'Small mobile games for a breather, on your own or with family: Takitik, Kategorik, Wild Wings, Yatzy Tikawa, then Fish & Chill. Made in France by Tikawa.',
     eyebrow: 'Independent mobile game studio',
     h1: ['Small games,', 'big moments.'],
     lead: 'This is Tikawa. I make small mobile games for relaxed, chill moments! Takitik comes first.',
@@ -56,7 +56,7 @@ const c = {
     marquee: ['One coffee, one game!', 'Coffee break', 'Evening on the sofa', 'On the train', 'Sunday with family', 'Free, no subscription', 'Made in France'],
     gamesEyebrow: 'The games',
     gamesTitle: 'Takitik leads the way.',
-    gamesLead: 'Takitik is a team game of pawns and cards. Kategorik is a word and picture solitaire, Wild Wings a one-finger arcade game. Fish & Chill, my fishing game, will come later.',
+    gamesLead: 'Takitik is a team game of pawns and cards. Kategorik is a word and picture solitaire, Wild Wings a one-finger arcade game, and Yatzy Tikawa is classic Yatzy with puzzles. Fish & Chill, my fishing game, will come later.',
     see: 'Discover',
     reelTitle: 'The games in pictures',
     reelLead: 'Screens from the games, on phone and tablet.',
@@ -147,7 +147,7 @@ const org = {
               <p class="feature__kicker">{g.kicker[lang]}</p>
               <div class="feature__head">
                 <Image src={icon(g)} alt="" width={144} height={144} class="feature__icon" loading={i === 0 ? 'eager' : 'lazy'} />
-                <h3 id={`f-${g.slug}`}>{g.name}</h3>
+                <h3 id={`f-${g.slug}`}>{g.name[lang]}</h3>
               </div>
               <p class="feature__tagline">{g.tagline[lang]}.</p>
               <p class="feature__pitch">{g.pitch[lang]}</p>
@@ -155,7 +155,7 @@ const org = {
                 {g.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label[lang]}</span></li>)}
               </ul>
               <div class="feature__foot">
-                <a class="btn btn-primary" href={gamePath(lang, g.slug)}>{c.see} {g.name}<span aria-hidden="true">→</span></a>
+                <a class="btn btn-primary" href={gamePath(lang, g.slug)}>{c.see} {g.name[lang]}<span aria-hidden="true">→</span></a>
                 <span class="status">{g.status[lang]}</span>
               </div>
             </div>
@@ -177,7 +177,7 @@ const org = {
     </div>
     <Reel label={c.reelTitle} labelledby="reel-title" count={reel.length} lang={lang}>
       {reel.map(({ g, s }) => (
-        <li><Device src={shot(g, s, lang)} alt={`${g.name} : ${s.alt[lang]}`} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} eager /></li>
+        <li><Device src={shot(g, s, lang)} alt={`${g.name[lang]} : ${s.alt[lang]}`} kind={g.orientation === 'landscape' ? 'tablet' : 'phone'} eager /></li>
       ))}
     </Reel>
   </section>
