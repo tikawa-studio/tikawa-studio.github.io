@@ -62,7 +62,7 @@ const logos = [
       <h2>{c.games}</h2>
       {games.map((g) => (
         <section class="panel" aria-labelledby={`press-${g.slug}`}>
-          <h3 id={`press-${g.slug}`}><a href={gamePath(lang, g.slug)}>{g.name}</a></h3>
+          <h3 id={`press-${g.slug}`}><a href={gamePath(lang, g.slug)}>{g.name[lang]}</a></h3>
           <p><span class="status">{g.status[lang]}</span></p>
           <p>{g.short[lang]}</p>
           <p class="muted">{c.platforms} : {g.facts.platforms[lang]}. {c.languages} : {g.facts.languages[lang]}.</p>

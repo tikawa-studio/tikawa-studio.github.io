@@ -9,7 +9,7 @@ const { lang, game: g } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const h = howTos[g.slug]![lang];
-const title = `${t.howTo} ${g.name}`;
+const title = `${t.howTo} ${g.name[lang]}`;
 ---
 <Base lang={lang} title={title} description={h.description} altHref={howToPath(other, g.slug)} current="games">
   <div class="wrap">
@@ -17,7 +17,7 @@ const title = `${t.howTo} ${g.name}`;
       <nav class="crumbs" aria-label={t.breadcrumb}>
         <ol>
           <li><a href={paths.games[lang]}>{t.nav.games}</a></li>
-          <li><a href={gamePath(lang, g.slug)}>{g.name}</a></li>
+          <li><a href={gamePath(lang, g.slug)}>{g.name[lang]}</a></li>
         </ol>
       </nav>
       <h1>{title}</h1>
@@ -25,7 +25,7 @@ const title = `${t.howTo} ${g.name}`;
     </header>
     <div class="doc">
       {h.sections.map((s) => (<><h2>{s.title}</h2><ul>{s.items.map((i) => <li>{i}</li>)}</ul></>))}
-      <p><a class="btn btn-primary" href={gamePath(lang, g.slug)}>{t.seeGame} {g.name}<span aria-hidden="true"> →</span></a></p>
+      <p><a class="btn btn-primary" href={gamePath(lang, g.slug)}>{t.seeGame} {g.name[lang]}<span aria-hidden="true"> →</span></a></p>
     </div>
   </div>
 </Base>

@@ -88,4 +88,28 @@ export const howTos: Partial<Record<string, Record<Lang, HowTo>>> = {
       ],
     },
   },
+  yams: {
+    fr: {
+      description: 'Les règles du yams : les trois lancers, les cases à remplir, le bonus et les points de chaque combinaison.',
+      intro: 'Voici les règles du yams français, avec 13 cases à remplir. Le jeu contient aussi les règles du Yatzy scandinave, à 15 cases, et des casse-têtes sans hasard.',
+      sections: [
+        { title: 'Le but', items: ['Remplissez les 13 cases de votre feuille, une par tour. Le meilleur total gagne.'] },
+        { title: 'Un tour', items: ['Vous avez trois lancers au plus. Après chacun, touchez les dés à garder et relancez les autres.', 'Puis remplissez une case. Si rien ne va, barrez-en une : elle vaut zéro.'] },
+        { title: 'Les cases As à Six', items: ['Le total des dés qui montrent ce chiffre : trois 4 dans la case Quatre valent 12 points.', 'Si ces six cases font 63 points ou plus, vous gagnez un bonus de 35 points.'] },
+        { title: 'Les combinaisons', items: ['Brelan : au moins trois dés pareils, le total des cinq dés.', 'Carré : au moins quatre dés pareils, le total des cinq dés.', 'Full : trois dés pareils et deux autres pareils, 25 points. Cinq dés pareils ne font pas un full.', 'Petite suite : quatre dés qui se suivent, 30 points.', 'Grande suite : cinq dés qui se suivent, 40 points.', 'Yams : cinq dés pareils, 50 points. Chaque Yams de plus rapporte 100 points quand la case Yams vaut déjà 50.', 'Chance : le total des cinq dés, quels qu’ils soient.'] },
+        { title: 'Les casse-têtes', items: ['Toutes les mains sont déjà lancées. Rangez chacune dans une case : le total à trouver est affiché dès le départ.', 'Le défi du jour est une grille de plus, la même pour tout le monde.'] },
+      ],
+    },
+    en: {
+      description: 'The rules of Yatzy: the three rolls, the boxes to fill in, the bonus and the points for each combination.',
+      intro: 'These are the Scandinavian Yatzy rules, with 15 boxes to fill in. The game also has the French yams rules, with 13 boxes, and puzzles without the luck.',
+      sections: [
+        { title: 'The goal', items: ['Fill in the 15 boxes of your score sheet, one per turn. The highest total wins.'] },
+        { title: 'A turn', items: ['You have up to three rolls. After each one, tap the dice to keep and reroll the others.', 'Then fill in a box. If nothing fits, cross one out: it scores zero.'] },
+        { title: 'Ones to Sixes', items: ['The total of the dice showing that number: three 4s in the Fours box score 12 points.', 'If these six boxes add up to 63 points or more, you get a 50-point bonus.'] },
+        { title: 'The combinations', items: ['One pair: two dice the same, the total of those two dice.', 'Two pairs: two different pairs, the total of those four dice.', '3 of a kind: three dice the same, the total of those three dice.', '4 of a kind: four dice the same, the total of those four dice.', 'Small straight: 1, 2, 3, 4 and 5, 15 points.', 'Large straight: 2, 3, 4, 5 and 6, 20 points.', 'Full house: three dice the same and two others the same, the total of the five dice. Five dice the same do not make a full house.', 'Chance: the total of the five dice, whatever they are.', 'Yatzy: five dice the same, 50 points.'] },
+        { title: 'The puzzles', items: ['Every hand is already rolled. Put each one in a box: the total to find is shown from the start.', 'The daily challenge is one more puzzle, the same for everyone.'] },
+      ],
+    },
+  },
 };

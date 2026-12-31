@@ -11,7 +11,8 @@ export interface Shot {
 
 export interface Game {
   slug: string;
-  name: string;
+  /** The same in every language, except Yams, called Yatzy outside France. */
+  name: T;
   storeTitle: T;
   /** Genre line above the name on the home page. */
   kicker: T;
@@ -71,7 +72,7 @@ export const shot = (g: Game, s: Shot, lang: Lang) =>
 export const games: Game[] = [
   {
     slug: 'takitik',
-    name: 'Takitik',
+    name: { fr: 'Takitik', en: 'Takitik' },
     storeTitle: { fr: 'Takitik : pions et cartes', en: 'Takitik: Pawns & Cards' },
     kicker: { fr: 'Jeu de société en équipe', en: 'Team board game' },
     tagline: { fr: 'Pions et cartes en équipe', en: 'Pawns and cards in teams' },
@@ -192,7 +193,7 @@ export const games: Game[] = [
   },
   {
     slug: 'kategorik',
-    name: 'Kategorik',
+    name: { fr: 'Kategorik', en: 'Kategorik' },
     storeTitle: { fr: 'Kategorik : le tour des mots', en: 'Kategorik: Around the Words' },
     kicker: { fr: 'Patience de mots et d’images', en: 'Word and picture solitaire' },
     tagline: { fr: 'Rangez les mots, trouvez les catégories', en: 'Sort the words, find the categories' },
@@ -289,7 +290,7 @@ export const games: Game[] = [
   },
   {
     slug: 'wild-wings',
-    name: 'Wild Wings',
+    name: { fr: 'Wild Wings', en: 'Wild Wings' },
     storeTitle: { fr: 'Wild Wings : Sky Animals', en: 'Wild Wings: Sky Animals' },
     kicker: { fr: 'Arcade à un doigt', en: 'One-finger arcade' },
     tagline: { fr: 'Un doigt pour voler, des amis à libérer', en: 'One finger to fly, friends to free' },
@@ -412,8 +413,102 @@ export const games: Game[] = [
     ],
   },
   {
+    slug: 'yams',
+    name: { fr: 'Yams Tikawa', en: 'Yatzy Tikawa' },
+    storeTitle: { fr: 'Yams Tikawa : jeu de dés', en: 'Yatzy Tikawa: Dice Game' },
+    kicker: { fr: 'Jeu de dés et casse-têtes', en: 'Dice game and puzzles' },
+    tagline: { fr: 'Le yams classique, et 300 casse-têtes sans hasard', en: 'Classic Yatzy, and 300 puzzles without the luck' },
+    pitch: { fr: 'Le yams de toujours, contre l’ordinateur ou jusqu’à six sur un seul téléphone. Et quand vous voulez réfléchir, des casse-têtes où tous les dés sont déjà lancés.', en: 'The Yatzy you know, against the computer or with up to six people on one phone. And when you feel like thinking, puzzles where every die is already rolled.' },
+    stats: [
+      { value: '6', label: { fr: 'joueurs au plus', en: 'players at most' } },
+      { value: '300', label: { fr: 'casse-têtes', en: 'puzzles' } },
+      { value: '9', label: { fr: 'langues', en: 'languages' } },
+    ],
+    short: { fr: 'Le yams classique, seul ou en famille sur un seul téléphone, et 300 casse-têtes de dés sans hasard.', en: 'Classic Yatzy, alone or with family on one phone, and 300 dice puzzles without the luck.' },
+    intro: {
+      fr: [
+        'Lancez les dés, gardez les bons et remplissez votre feuille. Vous jouez seul, contre un à trois ordinateurs, ou en famille en vous passant le téléphone.',
+        'Dans les casse-têtes, toutes les mains sont déjà lancées. À vous de les ranger dans les bonnes cases pour trouver le meilleur total possible, affiché dès le départ. Cinq 5 iraient bien dans la case Yams, mais une autre main en a peut-être plus besoin.',
+        'Dédé, un gros dé à bonnet, vous accompagne et répond à vos questions.',
+      ],
+      en: [
+        'Roll the dice, keep the good ones and fill in your score sheet. Play alone, against one to three computer players, or with family by passing the phone around.',
+        'In the puzzles, every hand is already rolled. Your job is to put each one in the right box and reach the highest total possible, shown from the start. Five 5s would look good in the Yatzy box, but another hand may need it more.',
+        'Dédé, a big die in a woolly hat, keeps you company and answers your questions.',
+      ],
+    },
+    sections: [
+      {
+        title: { fr: 'Le yams classique', en: 'Classic Yatzy' },
+        items: {
+          fr: ['Seul, contre 1 à 3 ordinateurs, ou de 2 à 6 personnes sur un seul téléphone', 'Trois niveaux pour l’ordinateur : facile, normal ou difficile', 'Les règles du yams français ou du Yatzy scandinave', 'Des dés honnêtes : aucun lancer n’est corrigé, et l’ordinateur ne connaît pas les suivants'],
+          en: ['Alone, against 1 to 3 computer players, or 2 to 6 people on one phone', 'Three levels for the computer: easy, normal or hard', 'Scandinavian Yatzy rules or French yams rules', 'Honest dice: no roll is ever adjusted, and the computer does not know the next ones'],
+        },
+      },
+      {
+        title: { fr: 'Les casse-têtes', en: 'The puzzles' },
+        items: {
+          fr: ['300 grilles, des premières mains guidées aux plus difficiles', 'Pas de chrono, et « Annuler » est gratuit et sans limite', 'Un indice quand vous coincez'],
+          en: ['300 puzzles, from guided first hands to the hardest ones', 'No timer, and “Undo” is free and unlimited', 'A hint when you are stuck'],
+        },
+      },
+      {
+        title: { fr: 'Le défi du jour', en: 'The daily challenge' },
+        items: {
+          fr: ['La même grille pour tout le monde, une par jour', 'Autant d’essais que vous voulez', 'Une image de votre résultat à partager, sans dévoiler la solution'],
+          en: ['The same puzzle for everyone, one a day', 'As many tries as you like', 'A picture of your result to share, without giving the solution away'],
+        },
+      },
+      {
+        title: { fr: 'Et aussi', en: 'And also' },
+        items: {
+          fr: ['Des missions du jour, 30 succès et une boutique pour changer les dés et le décor', 'De gros boutons, un thème clair et un thème sombre', 'Neuf langues : français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais et turc'],
+          en: ['Daily missions, 30 achievements and a shop to change the dice and the scenery', 'Big buttons, a light theme and a dark theme', 'Nine languages: English, French, German, Italian, Spanish, Dutch, Portuguese, Polish and Turkish'],
+        },
+      },
+    ],
+    closing: { fr: 'Yams Tikawa est gratuit. La publicité passe entre deux parties, jamais au milieu, et un achat unique la retire (proposé à partir de 16 ans). Il n’y a ni compte ni serveur : vos réglages et vos parties restent sur votre téléphone.', en: 'Yatzy Tikawa is free. Ads show between games, never in the middle of one, and a one-time purchase removes them (offered from age 16). There is no account and no server: your settings and your games stay on your phone.' },
+    whatsNew: { fr: 'Je prépare la sortie. Le yams classique, les 300 casse-têtes et le défi du jour sont déjà là.', en: 'I am getting the release ready. Classic Yatzy, the 300 puzzles and the daily challenge are already in.' },
+    highlights: {
+      fr: ['Seul ou jusqu’à 6', '300 casse-têtes', 'Hors ligne'],
+      en: ['Alone or up to 6', '300 puzzles', 'Offline'],
+    },
+    facts: {
+      genre: { fr: 'Jeu de dés, casse-tête', en: 'Dice game, puzzle' },
+      players: { fr: '1 à 6 (sur un seul téléphone)', en: '1 to 6 (on one phone)' },
+      modes: { fr: 'Yams classique, casse-têtes et défi du jour', en: 'Classic Yatzy, puzzles and daily challenge' },
+      languages: { fr: 'Français, allemand, italien, anglais, espagnol, néerlandais, portugais, polonais, turc', en: 'English, French, German, Italian, Spanish, Dutch, Portuguese, Polish, Turkish' },
+      rating: { fr: 'Classification en cours', en: 'Rating pending' },
+      audience: { fr: 'Adultes, en solo ou en famille', en: 'Adults, solo or with family' },
+      platforms: { fr: 'Android, iPhone et iPad', en: 'Android, iPhone and iPad' },
+      offline: { fr: 'Oui, sans compte ni serveur', en: 'Yes, no account and no server' },
+      ads: { fr: 'Oui, entre les parties', en: 'Yes, between games' },
+      iap: { fr: 'Achat unique « Sans publicité »', en: 'One-time “No ads” purchase' },
+      version: '0.1.0',
+    },
+    status: { fr: 'En préparation', en: 'In the works' },
+    storeUrls: { play: null, appStore: null },
+    // To fill in once tikawa-studio.fr/legal/yams/ is online.
+    privacyUrl: null,
+    dataSafety: {
+      fr: 'Le studio ne collecte aucune donnée : pas de compte, tout reste sur votre téléphone. Au premier lancement, le jeu demande le mois et l’année de naissance et ne garde que la tranche d’âge. Les publicités (Google AdMob) peuvent utiliser l’adresse IP et des informations sur l’appareil, et l’identifiant publicitaire seulement avec votre accord, à partir de 16 ans.',
+      en: 'The studio collects no data: no account, everything stays on your phone. At first launch, the game asks for your month and year of birth and keeps only the age range. Ads (Google AdMob) may use the IP address and device information, and the advertising ID only with your consent, from age 16.',
+    },
+    orientation: 'portrait',
+    // Screens drawn by the game itself (see the README).
+    shotsByLang: true,
+    shots: [
+      { file: '1_board.png', alt: { fr: 'Une partie de yams classique : la feuille de score, trois 5 gardés et deux dés à relancer', en: 'A game of classic Yatzy: the score sheet, three 5s kept and two dice to reroll' } },
+      { file: '2_home.png', alt: { fr: 'L’accueil : Dédé le dé sur ses collines et le bouton Jouer', en: 'The home screen: Dédé the die on his hills and the Play button' } },
+      { file: '3_puzzle.png', alt: { fr: 'Un casse-tête : sept mains déjà lancées à ranger pour trouver 154 points', en: 'A puzzle: seven hands already rolled, to place for a total of 154 points' } },
+      { file: '4_daily.png', alt: { fr: 'Le défi du jour réussi au troisième essai, avec l’image à partager et le calendrier', en: 'The daily challenge solved on the third try, with the picture to share and the calendar' } },
+      { file: '5_perfect.png', alt: { fr: 'Un casse-tête parfait : trois étoiles et Dédé qui saute de joie', en: 'A perfect puzzle: three stars and Dédé jumping for joy' } },
+      { file: '6_shop.png', alt: { fr: 'La boutique : des dés, des cases, des décors, des confettis et des avatars', en: 'The shop: dice, boxes, scenery, confetti and avatars' } },
+    ],
+  },
+  {
     slug: 'fish-and-chill',
-    name: 'Fish & Chill',
+    name: { fr: 'Fish & Chill', en: 'Fish & Chill' },
     storeTitle: { fr: 'Fish & Chill : pêche détente', en: 'Fish & Chill: Cozy Fishing' },
     kicker: { fr: 'Pêche détente en pixel art', en: 'Cozy pixel-art fishing' },
     tagline: { fr: 'Posez la hache, prenez la canne', en: 'Put down the axe, pick up the rod' },
