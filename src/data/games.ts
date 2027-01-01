@@ -182,7 +182,7 @@ export const games: Game[] = [
     shotsByLang: true,
     shots: [
       { file: '1_board.png', alt: { fr: 'Le plateau en bois avec les pions des quatre joueurs et les cartes en main', en: 'The wooden board with the four players’ pawns and the cards in hand' } },
-      { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, missions du jour, boutique, succès et règles', en: 'The game’s home screen: new game, daily missions, shop, achievements and rules' } },
+      { file: '6_home.png', alt: { fr: 'L’accueil du jeu : nouvelle partie, tournoi, missions du jour, boutique, succès et aide', en: 'The game’s home screen: new game, tournament, daily missions, shop, achievements and help' } },
       { file: '3_rules.png', alt: { fr: 'Nouvelle partie : seul, à plusieurs ou en Wi-Fi, avec les règles françaises, suisses, allemandes ou une autre variante', en: 'New game: alone, together or over Wi-Fi, with French, Swiss, German or another variant' } },
       { file: '7_cup.png', alt: { fr: 'Le tournoi : huit équipes, des quarts de finale à la finale, et une seule coupe', en: 'The tournament: eight teams, from the quarter-finals to the final, and one cup' } },
       { file: '2_lobby.png', alt: { fr: 'Partie en réseau local : deux équipes de deux sur le Wi-Fi de la maison', en: 'Local network game: two teams of two over the home Wi-Fi' } },
